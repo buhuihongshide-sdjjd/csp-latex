@@ -1,7 +1,7 @@
 \documentclass[11pt, a4paper]{article}
 
-\usepackage[a4paper, margin=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
-\usepackage[UTF8,fontset=mac]{ctex}
+\usepackage[a4paper, margin=2.5cm, top=2.7cm, bottom=2.5cm]{geometry}
+\usepackage[UTF8,zihao=-4,fontset=mac]{ctex}
 \usepackage{fontspec}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{booktabs}
@@ -37,13 +37,13 @@
 
 % 一级标题：居中、大号、加粗
 \titleformat{\section}
-    {\centering\bfseries\fontsize{17pt}{20pt}\selectfont}
+    {\centering\bfseries\Large\selectfont}
     {\thesection}
     {0em}
     {}
 % 二级标题：左对齐、较大、加粗
 \titleformat{\subsection}
-    {\large\bfseries}
+    {\bfseries\fontsize{13pt}{16pt}\selectfont}
     {}
     {0pt}
     {【}
@@ -53,11 +53,11 @@
 \pagestyle{fancy}
 \fancyhf{}
 \newcommand{\currentproblem}{}% 当前题目的中文名称
-\fancyhead[L]{\small 2026 全国青少年信息学奥林匹克联赛 CCF NOIP 2026（非官方试卷）} % 左上角：考试名称
+\fancyhead[L]{\zihao{5} 2026 全国青少年信息学奥林匹克联赛 CCF NOIP 2026} % 左上角：考试名称
 % \fancyhead[R]{\small 入门组\ \currentproblem} % 右上角：组别 + 当前题目名称 (for CSP)
-\fancyhead[R]{\small \currentproblem}
+\fancyhead[R]{\zihao{5} \currentproblem}
 \fancyfoot[C]{%
-    \small 第 \thepage\ 页 \hspace{1em} 共 \textcolor{blue}{\pdfpagerefbox} 页
+    \zihao{5} 第 \thepage\ 页 \hspace{1em} 共 \textcolor{blue}{\pdfpagerefbox} 页
 } % 页脚：总页数用蓝色显示
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
@@ -79,18 +79,18 @@
 }
 % 题目内部标题作为二级 subsection
 \newcommand{\sectionbox}[2]{
-    \vspace{1.3em}%
+    \vspace{1.6em}%
     \noindent\hspace*{1em}%
     \pdfbookmark[1]{#1}{#2}%
-    {\large\bfseries【#1】}\par
-    \vspace{0.4em}%
+    {\bfseries\fontsize{13pt}{16pt}\selectfont【#1】}\par
+    \vspace{0.6em}%
 }
 % 第一个题目内部标题
 \newcommand{\sectionboxfirst}[2]{%
     \noindent\hspace*{1em}%
     \pdfbookmark[1]{#1}{#2}%
-    {\large\bfseries【#1】}\par
-    \vspace{0.4em}%
+    {\bfseries\fontsize{13pt}{16pt}\selectfont【#1】}\par
+    \vspace{0.6em}%
 }
 
 % 配置代码块样式 (Consolas字体, 行号, 语法高亮)
@@ -139,13 +139,11 @@
 \thispagestyle{firstpage}
 
 \begin{center}
-    {\Huge \heitiBold{2026 全国青少年信息学奥林匹克联赛}}\\[1.5em]
-    {\Huge CCF NOIP 2026（非官方试卷）}\\[1em]
+    {\huge \heitiBold{2026 全国青少年信息学奥林匹克联赛}}\\[1.5em]
+    {\huge CCF NOIP 2026}\\[1em]
     % {\Huge\kaiti 入门组}\\[0.5em] % for CSP
-    {\Large \textbf{时间: }2026\textbf{年}11\textbf{月}28\textbf{日} 08:30 $\sim$ 13:00}
+    {\large \textbf{时间: }2026\textbf{年}11\textbf{月}28\textbf{日} 08:30 $\sim$ 13:00}
 \end{center}
-
-\vspace{1em}
 
 \noindent
 \begin{tabular}{|p{3cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|}
@@ -186,7 +184,7 @@
     对于 \texttt{C++} 语言 & \texttt{-O2 -std=c++14 -static} \\ \hline
 \end{tabular}
 
-\vspace{1em}
+\vspace{0.8em}
 
 \Bunderdot{注意事项（请仔细阅读）}
 \begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=4pt]
@@ -450,8 +448,6 @@
         \end{itemize}
 \end{itemize}
 
-\clearpage % ！！！找到合适尺寸后移除
-
 \sectionbox{样例2}{T2-7}
 见题目目录下的 \filename{brave/brave2.in} 与 \filename{brave/brave2.ans}。
 
@@ -641,8 +637,6 @@
 
 该样例满足测试点 $14$ 的约束条件。
 
-\clearpage % ！！！找到合适尺寸后移除
-
 \sectionbox{样例7}{T3-12}
 见题目目录下的 \filename{bird/bird7.in} 与 \filename{bird/bird7.ans}。
 
@@ -715,8 +709,6 @@
 \end{tabular}
 \end{center}
 
-\clearpage % ！！！找到合适尺寸后移除
-
 特殊性质 A：对于所有 $i$（$1\le i\le n$），均有 $a_i=i$。
 
 特殊性质 B：对于所有 $i$（$1\le i\le n$），均有 $a_i=0$。
@@ -742,7 +734,7 @@
     \item 传送：让机器人直接传送至\Bunderdot{任意一处}此前到过的位置。
 \end{itemize}
 
-操作结束后，小 L 需要将剩下的炸弹逐一引爆。被拆除的炸弹都视为已经引爆，其威力为 $0$。在引爆过程中，小 L 每次需要选一颗尚未引爆的炸弹，使得与它有引线相连的炸弹中\Bunderdot{至多有一颗}\newline\Bunderdot{尚未引爆}。已引爆炸弹的粉尘会顺着引线扩散，与它相连的炸弹威力随之增大。具体地，设与第 $i$（$1\le i\le n$）颗炸弹有引线相连且已经引爆的炸弹共有 $k$ 颗，其威力\Bunderdot{从大到小}依次为 $x_1\ge x_2\ge\cdots\ge x_k$，
+操作结束后，小 L 需要将剩下的炸弹逐一引爆。被拆除的炸弹都视为已经引爆，其威力为 $0$。在引爆过程中，小 L 每次需要选一颗尚未引爆的炸弹，使得与它有引线相连的炸弹中\Bunderdot{至多有一颗尚未引爆}。已引爆炸弹的粉尘会顺着引线扩散，与它相连的炸弹威力随之增大。具体地，设与第 $i$（$1\le i\le n$）颗炸弹有引线相连且已经引爆的炸弹共有 $k$ 颗，其威力\Bunderdot{从大到小}依次为 $x_1\ge x_2\ge\cdots\ge x_k$，
 
 \begin{itemize}
     \item 若 $k\ge 2$，则其威力为 $\min(a_i+x_1+x_2,b_i)$；
@@ -922,8 +914,6 @@
 见题目目录下的 \filename{bomb/bomb9.in} 与 \filename{bomb/bomb9.ans}。
 
 该样例满足测试点 $13,14$ 的约束条件。
-
-\clearpage % ！！！找到合适尺寸后移除
 
 \sectionbox{样例10}{T4-17}
 见题目目录下的 \filename{bomb/bomb10.in} 与 \filename{bomb/bomb10.ans}。
