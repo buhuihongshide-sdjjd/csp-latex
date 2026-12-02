@@ -1,6 +1,6 @@
 \documentclass[11pt, a4paper]{article}
 
-\usepackage[a4paper, margin=2.5cm, top=2.7cm, bottom=2.5cm]{geometry}
+\usepackage[a4paper, margin=2.5cm, top=2.76cm, bottom=2.2cm]{geometry}
 \usepackage[UTF8,zihao=-4,fontset=mac]{ctex}
 \usepackage{fontspec}
 \usepackage{amsmath, amssymb, amsthm}
@@ -22,18 +22,23 @@
 % 字体
 \newfontfamily\filenamefont{NewCM10-BoldItalic.otf}
 \DeclareTextFontCommand{\filename}{\filenamefont}
-\setmonofont{Fira Mono}
+\setmonofont[
+    Path = ./fonts/
+]{FiraMono-Regular.ttf}
 \setCJKmainfont[
-    UprightFont = {Songti SC Light},
-    BoldFont = {Heiti SC Medium}
-]{Songti SC}
+    Path = ./fonts/,
+    UprightFont = SIMSUN.TTC,
+    BoldFont = SIMHEI.TTF
+]{SIMSUN.TTC}
 \newcommand{\heitiBold}[1]{%
-    \raisebox{-0.04em}{\textbf{#1}}%
+    {\textbf{#1}}%
 }
 \newcommand{\Bunderdot}[1]{% 加粗 + 下加点
-    \CJKunderdot{\raisebox{-0.04em}{\textbf{#1}}}
+    \CJKunderdot{{\textbf{#1}}}
 }
-\newCJKfontfamily{\kaiti}{Kaiti SC}
+\newCJKfontfamily{\kaiti}[
+    Path = ./fonts/
+]{SIMKAI.TTF}
 
 % 一级标题：居中、大号、加粗
 \titleformat{\section}
@@ -53,11 +58,11 @@
 \pagestyle{fancy}
 \fancyhf{}
 \newcommand{\currentproblem}{}% 当前题目的中文名称
-\fancyhead[L]{\zihao{5} 2026 全国青少年信息学奥林匹克联赛 CCF NOIP 2026} % 左上角：考试名称
+\fancyhead[L]{\fontsize{10pt}{11pt}\selectfont 2026 全国青少年信息学奥林匹克联赛 CCF NOIP 2026} % 左上角：考试名称
 % \fancyhead[R]{\small 入门组\ \currentproblem} % 右上角：组别 + 当前题目名称 (for CSP)
-\fancyhead[R]{\zihao{5} \currentproblem}
+\fancyhead[R]{\fontsize{10pt}{11pt}\selectfont \currentproblem}
 \fancyfoot[C]{%
-    \zihao{5} 第 \thepage\ 页 \hspace{1em} 共 \textcolor{blue}{\pdfpagerefbox} 页
+    \fontsize{10pt}{11pt}\selectfont 第 \thepage\ 页 \hspace{1.3em} 共 \textcolor{blue}{\pdfpagerefbox} 页
 } % 页脚：总页数用蓝色显示
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
@@ -80,22 +85,22 @@
 % 题目内部标题作为二级 subsection
 \newcommand{\sectionbox}[2]{
     \vspace{1.6em}%
-    \noindent\hspace*{1em}%
     \pdfbookmark[1]{#1}{#2}%
+    \noindent\hspace*{1em}%
     {\bfseries\fontsize{13pt}{16pt}\selectfont【#1】}\par
     \vspace{0.6em}%
 }
 % 第一个题目内部标题
 \newcommand{\sectionboxfirst}[2]{%
-    \noindent\hspace*{1em}%
     \pdfbookmark[1]{#1}{#2}%
+    \noindent\hspace*{1em}%
     {\bfseries\fontsize{13pt}{16pt}\selectfont【#1】}\par
     \vspace{0.6em}%
 }
 
 % 配置代码块样式 (Consolas字体, 行号, 语法高亮)
 \lstset{
-    basicstyle=\ttfamily\small,
+    basicstyle=\ttfamily,
     frame=single,
     rulecolor=\color{blue},
     framerule=0.4pt,
@@ -104,9 +109,9 @@
     commentstyle=\color{green!60!black},
     stringstyle=\color{red},
     numbers=left,
-    numberstyle=\footnotesize\color{gray}\texttt,
-    numbersep=8pt,
-    xleftmargin=1.5em,
+    numberstyle=\fontsize{10pt}{11pt}\selectfont\color{gray}\texttt,
+    numbersep=10pt,
+    xleftmargin=1em,
     framexleftmargin=0pt,
     tabsize=4,
     columns=fixed,
@@ -117,13 +122,13 @@
 \setlist[itemize]{
     itemsep=0pt,
     parsep=0pt,
-    topsep=2pt,
+    topsep=0pt,
     partopsep=0pt
 }
 \setlist[enumerate]{
     itemsep=0pt,
     parsep=0pt,
-    topsep=2pt,
+    topsep=0pt,
     partopsep=0pt
 }
 
@@ -139,8 +144,8 @@
 \thispagestyle{firstpage}
 
 \begin{center}
-    {\huge \heitiBold{2026 全国青少年信息学奥林匹克联赛}}\\[1.5em]
-    {\huge CCF NOIP 2026}\\[1em]
+    {\fontsize{22pt}{24pt}\selectfont \heitiBold{2026 全国青少年信息学奥林匹克联赛}}\\[1.5em]
+    {\fontsize{22pt}{24pt}\selectfont CCF NOIP 2026}\\[1em]
     % {\Huge\kaiti 入门组}\\[0.5em] % for CSP
     {\large \textbf{时间: }2026\textbf{年}11\textbf{月}28\textbf{日} 08:30 $\sim$ 13:00}
 \end{center}
@@ -150,10 +155,10 @@
     \hline
     题目名称 & 和弦 & 勇者 & 青鸟 & 拆弹 \\ \hline
     题目类型 & 传统型 & 传统型 & 传统型 & 传统型 \\ \hline
-    目录 & \texttt{chord} & \texttt{brave} & \texttt{bird} & \texttt{bomb} \\ \hline
-    可执行文件名 & \texttt{chord} & \texttt{brave} & \texttt{bird} & \texttt{bomb} \\ \hline
-    输入文件名 & \texttt{chord.in} & \texttt{brave.in} & \texttt{bird.in} & \texttt{bomb.in} \\ \hline
-    输出文件名 & \texttt{chord.out} & \texttt{brave.out} & \texttt{bird.out} & \texttt{bomb.out} \\ \hline
+    目录 & \fontsize{11pt}{13pt}\texttt{chord} & \fontsize{11pt}{13pt}\texttt{brave} & \fontsize{11pt}{13pt}\texttt{bird} & \fontsize{11pt}{13pt}\texttt{bomb} \\ \hline
+    可执行文件名 & \fontsize{11pt}{13pt}\texttt{chord} & \fontsize{11pt}{13pt}\texttt{brave} & \fontsize{11pt}{13pt}\texttt{bird} & \fontsize{11pt}{13pt}\texttt{bomb} \\ \hline
+    输入文件名 & \fontsize{11pt}{13pt}\texttt{chord.in} & \fontsize{11pt}{13pt}\texttt{brave.in} & \fontsize{11pt}{13pt}\texttt{bird.in} & \fontsize{11pt}{13pt}\texttt{bomb.in} \\ \hline
+    输出文件名 & \fontsize{11pt}{13pt}\texttt{chord.out} & \fontsize{11pt}{13pt}\texttt{brave.out} & \fontsize{11pt}{13pt}\texttt{bird.out} & \fontsize{11pt}{13pt}\texttt{bomb.out} \\ \hline
     每个测试点时限 & 1.0秒 & 1.0秒 & 5.0秒 & 4.0秒 \\ \hline
     内存限制 & 1024 MiB & 1024 MiB & 1024 MiB & 2048 MiB \\ \hline
     测试点数目 & 20 & 25 & 25 & 25 \\ \hline
@@ -169,7 +174,7 @@
 \noindent
 \begin{tabular}{|p{3cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|}
     \hline
-    对于 \texttt{C++} 语言 & \texttt{chord.cpp} & \texttt{brave.cpp} & \texttt{bird.cpp} & \texttt{bomb.cpp} \\ \hline
+    对于 \fontsize{11pt}{13pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{chord.cpp} & \fontsize{11pt}{13pt}\texttt{brave.cpp} & \fontsize{11pt}{13pt}\texttt{bird.cpp} & \fontsize{11pt}{13pt}\texttt{bomb.cpp} \\ \hline
 \end{tabular}
 
 \vspace{0.5em}
@@ -181,15 +186,15 @@
 \noindent
 \begin{tabular}{|p{3.0cm}|>{\centering\arraybackslash}p{12.1cm}|}
     \hline
-    对于 \texttt{C++} 语言 & \texttt{-O2 -std=c++14 -static} \\ \hline
+    对于 \fontsize{11pt}{13pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{-O2 -std=c++14 -static} \\ \hline
 \end{tabular}
 
 \vspace{0.8em}
 
 \Bunderdot{注意事项（请仔细阅读）}
-\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=4pt]
+\begin{enumerate}[label=\arabic*.]
     \item 文件名（程序名和输入输出文件名）必须使用英文小写。
-    \item \texttt{main()} 函数的返回值类型必须是 \texttt{int}，程序正常结束时的返回值必须是 0。
+    \item \texttt{main} 函数的返回值类型必须是 \texttt{int}，程序正常结束时的返回值必须是 0。
     \item 若无特殊说明，结果的比较方式为全文比较（过滤行末空格及文末换行）。
     \item 选手提交的程序源文件大小不得超过 100KiB。
     \item 程序可使用的栈空间内存限制与题目的内存限制一致。
@@ -585,6 +590,9 @@
 对于每组测试数据，输出一行一个非负整数，表示所有不同的可达序列的回响值之和对 $10^9+7$ 取模后的结果。
 
 \sectionbox{样例1输入}{T3-4}
+
+\newpage % 调整好格式后删除
+
 \begin{lstlisting}
 0 3
 1 2
