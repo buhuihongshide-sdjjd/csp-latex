@@ -1,7 +1,7 @@
 \documentclass[11pt, a4paper]{article}
 
 \usepackage[a4paper, margin=2.5cm, top=2.76cm, bottom=2.2cm]{geometry}
-\usepackage[UTF8,zihao=-4,fontset=mac]{ctex}
+\usepackage[UTF8,fontset=mac]{ctex}
 \usepackage{fontspec}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{booktabs}
@@ -18,9 +18,19 @@
 \usepackage{graphicx}     % 图片导入
 \usepackage{float}        % 动态格式
 \usepackage{multirow}
+\usepackage{bookmark}
 
 % 字体
-\newfontfamily\filenamefont{NewCM10-BoldItalic.otf}
+\makeatletter
+\renewcommand\normalsize{%
+  \@setfontsize\normalsize{12pt}{14pt}%
+}
+\makeatother
+\normalsize
+\newfontfamily\filenamefont[
+    Path = ./fonts/,
+    UprightFont = {lmroman10-bolditalic.otf}
+]{Latin Modern Roman}
 \DeclareTextFontCommand{\filename}{\filenamefont}
 \setmonofont[
     Path = ./fonts/
@@ -30,6 +40,12 @@
     UprightFont = SIMSUN.TTC,
     BoldFont = SIMHEI.TTF
 ]{SIMSUN.TTC}
+\newfontfamily\LMRomanSeventeen[
+    Path = ./fonts/
+]{lmroman17-regular.otf}
+\newCJKfontfamily\SimHeiFont[
+    Path = ./fonts/
+]{SIMHEI.TTF}
 \newcommand{\heitiBold}[1]{%
     {\textbf{#1}}%
 }
@@ -42,7 +58,7 @@
 
 % 一级标题：居中、大号、加粗
 \titleformat{\section}
-    {\centering\bfseries\Large\selectfont}
+    {\centering\bfseries\fontsize{18bp}{20bp}\selectfont}
     {\thesection}
     {0em}
     {}
@@ -80,15 +96,15 @@
     \clearpage
     \pdfbookmark[0]{#1（#2）}{#2}%
     \renewcommand{\currentproblem}{#1（#2）}%
-    \section*{#1 (#2)}%
+    \section*{{\SimHeiFont #1}{\LMRomanSeventeen （#2）}}%
 }
 % 题目内部标题作为二级 subsection
 \newcommand{\sectionbox}[2]{
-    \vspace{1.6em}%
+    \vspace{1.7em}%
     \pdfbookmark[1]{#1}{#2}%
     \noindent\hspace*{1em}%
-    {\bfseries\fontsize{13pt}{16pt}\selectfont【#1】}\par
-    \vspace{0.6em}%
+    {\bfseries\fontsize{13bp}{16bp}\selectfont【#1】}\par
+    \vspace{0.7em}%
 }
 % 第一个题目内部标题
 \newcommand{\sectionboxfirst}[2]{%
@@ -144,10 +160,10 @@
 \thispagestyle{firstpage}
 
 \begin{center}
-    {\fontsize{22pt}{24pt}\selectfont \heitiBold{2026 全国青少年信息学奥林匹克联赛}}\\[1.5em]
-    {\fontsize{22pt}{24pt}\selectfont CCF NOIP 2026}\\[1em]
-    % {\Huge\kaiti 入门组}\\[0.5em] % for CSP
-    {\large \textbf{时间: }2026\textbf{年}11\textbf{月}28\textbf{日} 08:30 $\sim$ 13:00}
+    {\fontsize{22bp}{24bp}\selectfont \heitiBold{2026 全国青少年信息学奥林匹克联赛}}\\[1.5em]
+    {\fontsize{22bp}{24bp}\selectfont CCF NOIP 2026}\\[1em]
+    % {\fontsize{22pt}{24pt}\kaiti 入门组}\\[1em] % for CSP
+    {\fontsize{15bp}{24bp}\selectfont \textbf{时间: }2026\textbf{年}11\textbf{月}28\textbf{日} 08:30 $\sim$ 13:00}
 \end{center}
 
 \noindent
@@ -174,7 +190,7 @@
 \noindent
 \begin{tabular}{|p{3cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|}
     \hline
-    对于 \fontsize{11pt}{13pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{chord.cpp} & \fontsize{11pt}{13pt}\texttt{brave.cpp} & \fontsize{11pt}{13pt}\texttt{bird.cpp} & \fontsize{11pt}{13pt}\texttt{bomb.cpp} \\ \hline
+    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{chord.cpp} & \fontsize{11pt}{13pt}\texttt{brave.cpp} & \fontsize{11pt}{13pt}\texttt{bird.cpp} & \fontsize{11pt}{13pt}\texttt{bomb.cpp} \\ \hline
 \end{tabular}
 
 \vspace{0.5em}
@@ -186,7 +202,7 @@
 \noindent
 \begin{tabular}{|p{3.0cm}|>{\centering\arraybackslash}p{12.1cm}|}
     \hline
-    对于 \fontsize{11pt}{13pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{-O2 -std=c++14 -static} \\ \hline
+    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{-O2 -std=c++14 -static} \\ \hline
 \end{tabular}
 
 \vspace{0.8em}
@@ -325,10 +341,10 @@
 \begin{center}
 \renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & $a,b\le$ & 特殊性质 \\
-    \noalign{\hrule height 1pt}
+    \noalign{\hrule height 1.2pt}
     $1\sim3$ & 10 & \multirow{2}{*}{无} \\
     \cline{1-2}
     $4\sim9$ & 1000 & \\
@@ -341,7 +357,7 @@
     \cline{1-1}\cline{3-3}
     $19,20$ & & 无 \\
     \cline{1-1}\cline{3-3}
-    \noalign{\hrule height 1.5pt}
+    \noalign{\hrule height 2pt}
 \end{tabular}
 \end{center}
 
@@ -424,10 +440,12 @@
 
 \begin{itemize}
     \item 第 $1$ 次挑战开始时，勇者的攻击力为 $1$，位于坐标 $0$ 处：
+        \vspace{0.5em}
         \begin{itemize}[label=--]
             \item 在第 $1$ 秒时，勇者到达坐标 $1$ 处，击败第 $1$ 只魔物，攻击力变为 $2$；
             \item 在第 $2$ 秒时，勇者到达坐标 $2$ 处，击败第 $2$ 只魔物，攻击力变为 $3$。
         \end{itemize}
+        \vspace{0.5em}
     \item 第 $2$ 次挑战开始时，勇者的攻击力为 $1$，位于坐标 $6$ 处，全程攻击力不变。
 \end{itemize}
 
@@ -435,22 +453,28 @@
 
 \begin{itemize}
     \item 第 $1$ 次挑战开始时，勇者的攻击力为 $6$，位于坐标 $0$ 处：
+        \vspace{0.5em}
         \begin{itemize}[label=--]
             \item 在第 $1$ 秒时，勇者到达坐标 $1$ 处，被第 $3$ 只魔物击败，立即转向；
             \item 在第 $4$ 秒时，勇者到达坐标 $-2$ 处，击败第 $2$ 只魔物，攻击力变为 $12$；
             \item 在第 $7$ 秒时，勇者到达坐标 $-5$ 处，击败第 $1$ 只魔物，攻击力变为 $17$。
         \end{itemize}
+        \vspace{0.5em}
     \item 第 $2$ 次挑战开始时，勇者的攻击力为 $11$，位于坐标 $8$ 处：
+        \vspace{0.5em}
         \begin{itemize}[label=--]
             \item 在第 $1$ 秒时，勇者到达坐标 $9$ 处，击败第 $6$ 只魔物，攻击力变为 $12$。
         \end{itemize}
+        \vspace{0.5em}
     \item 第 $3$ 次挑战开始时，勇者的攻击力为 $100$，位于坐标 $2$ 处，全程攻击力不变。
     \item 第 $4$ 次挑战开始时，勇者的攻击力为 $4$，位于坐标 $5$ 处：
+        \vspace{0.5em}
         \begin{itemize}[label=--]
             \item 在第 $2$ 秒时，勇者到达坐标 $7$ 处，被第 $5$ 只魔物击败，立即转向；
             \item 在第 $5$ 秒时，勇者到达坐标 $4$ 处，被第 $4$ 只魔物击败，立即转向；
             \item 此后勇者不断在这两只魔物之间往返，挑战结束时的攻击力仍为 $4$。
         \end{itemize}
+        \vspace{0.5em}
 \end{itemize}
 
 \sectionbox{样例2}{T2-7}
@@ -515,10 +539,10 @@
 \begin{center}
 \renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.6pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & $n,q\le$ & $N,Q\le$ & 特殊性质\\
-    \noalign{\hrule height 1pt}
+    \noalign{\hrule height 1.2pt}
     $1$ & $4$ & $20$ & \multirow{2}{*}{A} \\
     \cline{1-3}
     $2$ & \multirow{2}{*}{6} & \multirow{2}{*}{$6\times 10^5$} & \\
@@ -542,7 +566,7 @@
     $20\sim22$ & & & \multirow{2}{*}{无} \\
     \cline{1-3}
     $23\sim25$ & $5\times10^5$ & $6\times10^5$ & \\
-    \noalign{\hrule height 1.5pt}
+    \noalign{\hrule height 2pt}
 \end{tabular}
 \end{center}
 
@@ -680,10 +704,10 @@
 \begin{center}
 \renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & $n\le$ & 特殊性质\\
-    \noalign{\hrule height 1pt}
+    \noalign{\hrule height 1.2pt}
     1 & 3 & \multirow{2}{*}{无} \\
     \cline{1-2}
     2 & 6 & \\
@@ -713,7 +737,7 @@
     23 & & D \\
     \cline{1-1}\cline{3-3}
     $24,25$ & & 无 \\
-    \noalign{\hrule height 1.5pt}
+    \noalign{\hrule height 2pt}
 \end{tabular}
 \end{center}
 
@@ -775,7 +799,7 @@
 
 输出到文件 \filename{bomb.out} 中。
 
-对于每组测试数据，输出一行 $q$ 个非负整数，其中第 $j$（$1\le j\le q$）个整数表示第 $j$ 次模拟测试的总体威力的最小可能值。
+对于每组测试数据，输出一行 $q$ 个非负整数，其中第 $j\,(1\le j\le q)$个整数表示第 $j$ 次模拟测试的总体威力的最小可能值。
 
 \sectionbox{样例1输入}{T4-4}
 \begin{lstlisting}
@@ -818,12 +842,12 @@
 
 \begin{itemize}
     \item 将机器人放置在第 $2$ 颗炸弹处，并将其拆除；
-    \item 沿 $2\to 1$ 移动并拆除第 $1$ 颗炸弹；
-    \item 沿 $1\to 3$ 移动并拆除第 $3$ 颗炸弹；
+    \item 沿 $2\to 1$ 移动至第 $1$ 颗炸弹处，并将其拆除；
+    \item 沿 $1\to 3$ 移动至第 $3$ 颗炸弹处，并将其拆除；
     \item 传送至第 $1$ 颗炸弹处；
-    \item 沿 $1\to 4$ 移动并拆除第 $4$ 颗炸弹；
+    \item 沿 $1\to 4$ 移动移动至第 $4$ 颗炸弹处，并将其拆除；
     \item 传送至第 $1$ 颗炸弹处；
-    \item 沿 $1\to 5$ 移动并拆除第 $5$ 颗炸弹。
+    \item 沿 $1\to 5$ 移动移动至第 $5$ 颗炸弹处，并将其拆除。
 \end{itemize}
 
 本次模拟测试的总体威力为 $0$。
@@ -854,6 +878,8 @@
 6 0
 \end{lstlisting}
 
+\newpage % 排版
+
 \sectionbox{样例2解释}{T4-9}
 
 该样例共包含 $1$ 组测试数据。
@@ -876,12 +902,12 @@
 
 \begin{itemize}
     \item 将机器人放置在第 $5$ 颗炸弹处，并将其拆除；
-    \item 沿 $5\to 1$ 移动并拆除第 $1$ 颗炸弹；
-    \item 沿 $1\to 2$ 移动并拆除第 $2$ 颗炸弹；
+    \item 沿 $5\to 1$ 移动至第 $1$ 颗炸弹处，并将其拆除；
+    \item 沿 $1\to 2$ 移动至第 $2$ 颗炸弹处，并将其拆除；
     \item 传送至第 $1$ 颗炸弹处；
-    \item 沿 $1\to 3$ 移动并拆除第 $3$ 颗炸弹；
+    \item 沿 $1\to 3$ 移动至第 $3$ 颗炸弹处，并将其拆除；
     \item 传送至第 $1$ 颗炸弹处；
-    \item 沿 $1\to 4$ 移动并拆除第 $4$ 颗炸弹；
+    \item 沿 $1\to 4$ 移动至第 $4$ 颗炸弹处，并将其拆除；
     \item 引爆第 $6$ 颗炸弹，威力为 $\min(0,100)=0$；
     \item 引爆第 $7$ 颗炸弹，威力为 $\min(1,0)=0$。
 \end{itemize}
@@ -902,6 +928,8 @@
 见题目目录下的 \filename{bomb/bomb5.in} 与 \filename{bomb/bomb5.ans}。
 
 该样例满足测试点 $6$ 的约束条件。
+
+\newpage % 排版
 
 \sectionbox{样例6}{T4-13}
 见题目目录下的 \filename{bomb/bomb6.in} 与 \filename{bomb/bomb6.ans}。
@@ -943,6 +971,8 @@
 
 该样例满足测试点 $22$ 的约束条件。
 
+\newpage % 排版
+
 \sectionbox{样例14}{T4-21}
 见题目目录下的 \filename{bomb/bomb14.in} 与 \filename{bomb/bomb14.ans}。
 
@@ -970,10 +1000,10 @@
 \begin{center}
 \renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & $n\le$ & $N\le$ & $Q\le$ & 特殊性质\\
-    \noalign{\hrule height 1pt}
+    \noalign{\hrule height 1.2pt}
     $1,2$ & 12 & 24 & 10 & \multirow{2}{*}{无} \\
     \cline{1-4}
     $3\sim5$ & 500 & 1000 & 500 & \\
@@ -999,7 +1029,7 @@
     $23$ & $10^5$ & $2\times10^5$ & $2\times10^5$ & \\
     \cline{1-4}
     $24,25$ & $2\times10^5$ & $4\times10^5$ & $10^6$ & \\
-    \noalign{\hrule height 1.5pt}  %11
+    \noalign{\hrule height 2pt}  %11
 \end{tabular}
 \end{center}
 
