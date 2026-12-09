@@ -1,6 +1,6 @@
 \documentclass[11pt, a4paper]{article}
 
-\usepackage[a4paper, margin=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage[a4paper, margin=2.5cm, top=2.76cm, bottom=2.2cm]{geometry}
 \usepackage[UTF8,fontset=mac]{ctex}
 \usepackage{fontspec}
 \usepackage{amsmath, amssymb, amsthm}
@@ -18,31 +18,53 @@
 \usepackage{graphicx}     % 图片导入
 \usepackage{float}        % 动态格式
 \usepackage{multirow}
-\usepackage{fontspec}
+\usepackage{bookmark}
 
 % 字体
-\setmonofont{Fira Mono}
+\makeatletter
+\renewcommand\normalsize{%
+  \@setfontsize\normalsize{12pt}{14pt}%
+}
+\makeatother
+\normalsize
+\newfontfamily\filenamefont[
+    Path = ./fonts/,
+    UprightFont = {lmroman10-bolditalic.otf}
+]{Latin Modern Roman}
+\DeclareTextFontCommand{\filename}{\filenamefont}
+\setmonofont[
+    Path = ./fonts/
+]{FiraMono-Regular.ttf}
 \setCJKmainfont[
-    UprightFont = {Songti SC Light},
-    BoldFont = {Heiti SC Medium}
-]{Songti SC}
+    Path = ./fonts/,
+    UprightFont = SIMSUN.TTC,
+    BoldFont = SIMHEI.TTF
+]{SIMSUN.TTC}
+\newfontfamily\LMRomanSeventeen[
+    Path = ./fonts/
+]{lmroman17-regular.otf}
+\newCJKfontfamily\SimHeiFont[
+    Path = ./fonts/
+]{SIMHEI.TTF}
 \newcommand{\heitiBold}[1]{%
-    \raisebox{-0.04em}{\textbf{#1}}%
+    {\textbf{#1}}%
 }
 \newcommand{\Bunderdot}[1]{% 加粗 + 下加点
-    \CJKunderdot{\raisebox{-0.04em}{\textbf{#1}}}
+    \CJKunderdot{{\textbf{#1}}}
 }
-\newCJKfontfamily{\kaiti}{Kaiti SC}
+\newCJKfontfamily{\kaiti}[
+    Path = ./fonts/
+]{SIMKAI.TTF}
 
 % 一级标题：居中、大号、加粗
 \titleformat{\section}
-    {\centering\Large\bfseries}
+    {\centering\bfseries\fontsize{18bp}{20bp}\selectfont}
     {\thesection}
-    {1em}
+    {0em}
     {}
 % 二级标题：左对齐、较大、加粗
 \titleformat{\subsection}
-    {\large\bfseries}
+    {\bfseries\fontsize{13pt}{16pt}\selectfont}
     {}
     {0pt}
     {【}
@@ -52,14 +74,14 @@
 \pagestyle{fancy}
 \fancyhf{}
 \newcommand{\currentproblem}{}% 当前题目的中文名称
-\fancyhead[L]{\small 2026 CCF 非专业级软件能力认证 CSP-J/S 2026 第二轮} % 左上角：考试名称
-\fancyhead[R]{\small 入门组\ \currentproblem} % 右上角：组别 + 当前题目名称
+\fancyhead[L]{\fontsize{10pt}{11pt}\selectfont 2026 CCF 非专业级软件能力认证 CSP-J/S 2026 第二轮} % 左上角：考试名称
+\fancyhead[R]{\fontsize{10pt}{11pt}\selectfont 入门组\ \currentproblem} % 右上角：组别 + 当前题目名称 (for CSP)
 \fancyfoot[C]{%
-    \small 第 \thepage\ 页 \hspace{1em} 共 \textcolor{blue}{\pdfpagerefbox} 页
+    \fontsize{10pt}{11pt}\selectfont 第 \thepage\ 页 \hspace{1.3em} 共 \textcolor{blue}{\pdfpagerefbox} 页
 } % 页脚：总页数用蓝色显示
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
-\newcommand{\pdfpagerefbox}{12} % 手动设置总页数
+\newcommand{\pdfpagerefbox}{13} % 手动设置总页数
 
 % 首页专用页眉页脚样式
 \fancypagestyle{firstpage}{
@@ -73,27 +95,27 @@
     \clearpage
     \pdfbookmark[0]{#1（#2）}{#2}%
     \renewcommand{\currentproblem}{#1（#2）}%
-    \section*{#1 (#2)}%
+    \section*{{\SimHeiFont #1}{\LMRomanSeventeen （#2）}}%
 }
 % 题目内部标题作为二级 subsection
 \newcommand{\sectionbox}[2]{
-    \vspace{1.3em}%
-    \noindent\hspace*{1em}%
+    \vspace{1.7em}%
     \pdfbookmark[1]{#1}{#2}%
-    {\large\bfseries【#1】}\par
-    \vspace{0.4em}%
+    \noindent\hspace*{1em}%
+    {\bfseries\fontsize{13bp}{16bp}\selectfont【#1】}\par
+    \vspace{0.7em}%
 }
 % 第一个题目内部标题
 \newcommand{\sectionboxfirst}[2]{%
-    \noindent\hspace*{1em}%
     \pdfbookmark[1]{#1}{#2}%
-    {\large\bfseries【#1】}\par
-    \vspace{0.4em}%
+    \noindent\hspace*{1em}%
+    {\bfseries\fontsize{13pt}{16pt}\selectfont【#1】}\par
+    \vspace{0.6em}%
 }
 
 % 配置代码块样式 (Consolas字体, 行号, 语法高亮)
 \lstset{
-    basicstyle=\ttfamily\small,
+    basicstyle=\ttfamily,
     frame=single,
     rulecolor=\color{blue},
     framerule=0.4pt,
@@ -102,9 +124,9 @@
     commentstyle=\color{green!60!black},
     stringstyle=\color{red},
     numbers=left,
-    numberstyle=\footnotesize\color{gray}\texttt,
-    numbersep=8pt,
-    xleftmargin=1.5em,
+    numberstyle=\fontsize{10pt}{11pt}\selectfont\color{gray}\texttt,
+    numbersep=10pt,
+    xleftmargin=1em,
     framexleftmargin=0pt,
     tabsize=4,
     columns=fixed,
@@ -115,13 +137,13 @@
 \setlist[itemize]{
     itemsep=0pt,
     parsep=0pt,
-    topsep=2pt,
+    topsep=0pt,
     partopsep=0pt
 }
 \setlist[enumerate]{
     itemsep=0pt,
     parsep=0pt,
-    topsep=2pt,
+    topsep=0pt,
     partopsep=0pt
 }
 
@@ -137,23 +159,21 @@
 \thispagestyle{firstpage}
 
 \begin{center}
-    {\Huge \heitiBold{2026 CCF 非专业级软件能力认证}}\\[1.5em]
-    {\Huge CSP-J/S 2026 \heitiBold{第二轮}}\\[1em]
-    {\Huge\kaiti 入门组}\\[0.5em]
-    {\Large 时间: 2026年10月31日 08:30 $\sim$ 12:00}
+    {\fontsize{22bp}{24bp}\selectfont \heitiBold{2026 CCF 非专业级软件能力认证}}\\[1.5em]
+    {\fontsize{22bp}{24bp}\selectfont CSP-J/S 2026 \heitiBold{第二轮}}\\[1.2em]
+    {\fontsize{22bp}{24bp}\kaiti 入门组}\\[1em]
+    {\fontsize{15bp}{24bp}\selectfont \textbf{时间: }2026\textbf{年}10\textbf{月}31\textbf{日} 08:30 $\sim$ 12:00}
 \end{center}
-
-\vspace{1em}
 
 \noindent
 \begin{tabular}{|p{3cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|}
     \hline
     题目名称 & 旅游 & 回文串 & 按位与 & 纸牌游戏 \\ \hline
     题目类型 & 传统型 & 传统型 & 传统型 & 传统型 \\ \hline
-    目录 & \texttt{travel} & \texttt{string} & \texttt{and} & \texttt{card} \\ \hline
-    可执行文件名 & \texttt{travel} & \texttt{string} & \texttt{and} & \texttt{card} \\ \hline
-    输入文件名 & \texttt{travel.in} & \texttt{string.in} & \texttt{and.in} & \texttt{card.in} \\ \hline
-    输出文件名 & \texttt{travel.out} & \texttt{string.out} & \texttt{and.out} & \texttt{card.out} \\ \hline
+    目录 & \fontsize{11pt}{13pt}\texttt{travel} & \fontsize{11pt}{13pt}\texttt{string} & \fontsize{11pt}{13pt}\texttt{and} & \fontsize{11pt}{13pt}\texttt{card} \\ \hline
+    可执行文件名 & \fontsize{11pt}{13pt}\texttt{travel} & \fontsize{11pt}{13pt}\texttt{string} & \fontsize{11pt}{13pt}\texttt{and} & \fontsize{11pt}{13pt}\texttt{card} \\ \hline
+    输入文件名 & \fontsize{11pt}{13pt}\texttt{travel.in} & \fontsize{11pt}{13pt}\texttt{string.in} & \fontsize{11pt}{13pt}\texttt{and.in} & \fontsize{11pt}{13pt}\texttt{card.in} \\ \hline
+    输出文件名 & \fontsize{11pt}{13pt}\texttt{travel.out} & \fontsize{11pt}{13pt}\texttt{string.out} & \fontsize{11pt}{13pt}\texttt{and.out} & \fontsize{11pt}{13pt}\texttt{card.out} \\ \hline
     每个测试点时限 & 1.0秒 & 1.0秒 & 1.0秒 & 1.0秒 \\ \hline
     内存限制 & 1024 MiB & 1024 MiB & 1024 MiB & 1024 MiB \\ \hline
     测试点数目 & 20 & 25 & 20 & 25 \\ \hline
@@ -169,7 +189,7 @@
 \noindent
 \begin{tabular}{|p{3cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|}
     \hline
-    对于 \texttt{C++} 语言 & \texttt{travel.cpp} & \texttt{string.cpp} & \texttt{and.cpp} & \texttt{card.cpp} \\ \hline
+    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{travel.cpp} & \fontsize{11pt}{13pt}\texttt{string.cpp} & \fontsize{11pt}{13pt}\texttt{and.cpp} & \fontsize{11pt}{13pt}\texttt{card.cpp} \\ \hline
 \end{tabular}
 
 \vspace{0.5em}
@@ -181,13 +201,13 @@
 \noindent
 \begin{tabular}{|p{3.0cm}|>{\centering\arraybackslash}p{12.1cm}|}
     \hline
-    对于 \texttt{C++} 语言 & \texttt{-O2 -std=c++14 -static} \\ \hline
+    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \texttt{-O2 -std=c++14 -static} \\ \hline
 \end{tabular}
 
-\vspace{1em}
+\vspace{0.8em}
 
 \Bunderdot{注意事项（请仔细阅读）}
-\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=4pt]
+\begin{enumerate}[label=\arabic*.]
     \item 文件名（程序名和输入输出文件名）必须使用英文小写。
     \item \texttt{main()} 函数的返回值类型必须是 \texttt{int}，程序正常结束时的返回值必须是 0。
     \item 若无特殊说明，结果的比较方式为全文比较（过滤行末空格及文末换行）。
@@ -211,13 +231,15 @@
 
 他们乘坐的列车由 $17$ 节车厢组成，车厢编号是 \texttt{01} 到 \texttt{17}。其中，\texttt{01} 和 \texttt{16} 号车厢是一等座车厢，其余车厢是二等座车厢。两人买的都是二等座车票，座位都在二等座车厢中。每节二等座车厢共有 $18$ 排，每排有 $5$ 个座位。座位号由两位排号和一位大写字母组成，例如 \texttt{03C} 表示第 $3$ 排 C 座。每一排的座位按照从左到右的顺序排列，座位字母依次是 \texttt{A}、\texttt{B}、\texttt{C}、\texttt{D}、\texttt{F}，其中 C 座与 D 座之间是过道，即每排过道左侧的座位序列是 \texttt{A}、\texttt{B}、\texttt{C}，右侧是 \texttt{D}、\texttt{F}。以下是一节二等座车厢的座位示意图：
 
-\vspace{0.3em}
+\vspace{1em}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{hj5s80cz.png}
     \label{fig:T1}
 \end{figure}
+
+\vspace{-10pt}
 
 两个座位相邻，当且仅当在同一节车厢的同一排，位于过道的同一侧，且在该侧的座位序列中相邻。
 
@@ -231,17 +253,15 @@
 
 \sectionbox{输入格式}{T1-2}
 
-从文件 $\boldsymbol{travel.in}$ 中读入数据。
+从文件 \filename{travel.in} 中读入数据。
 
 输入的第一行包含四个字符串 $c_1,s_1,c_2,s_2$，分别表示小 R 的车票上的车厢号、座位号，以及小 X 的车票上的车厢号、座位号。
 
 \sectionbox{输出格式}{T1-3}
 
-输出到文件 $\boldsymbol{travel.out}$ 中。
+输出到文件 \filename{travel.out} 中。
 
 输出一行一个长度为 $4$ 的 \texttt{01} 字符串，分别表示四个问题的答案，其中 \texttt{1} 代表是，\texttt{0} 代表否。
-
-\clearpage % ！！！找到合适尺寸后移除
 
 \sectionbox{样例1输入}{T1-4}
 \begin{lstlisting}
@@ -279,6 +299,8 @@
 1100
 \end{lstlisting}
 
+\clearpage % 排版
+
 \sectionbox{样例4输入}{T1-12}
 \begin{lstlisting}
 02 02B 02 01A
@@ -288,8 +310,6 @@
 \begin{lstlisting}
 1000
 \end{lstlisting}
-
-\clearpage % ！！！找到合适尺寸后移除
 
 \sectionbox{样例5输入}{T1-14}
 \begin{lstlisting}
@@ -313,10 +333,10 @@
 \begin{center}
 \renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & 特殊性质 \\
-    \noalign{\hrule height 1pt}
+    \noalign{\hrule height 1.2pt}
     1 $\sim$ 4   & A、B、C \\
     \hline
     5 $\sim$ 10  & A、B \\
@@ -326,7 +346,7 @@
     15 $\sim$ 17 & D \\
     \hline
     18 $\sim$ 20 & 无 \\
-    \noalign{\hrule height 1.5pt}
+    \noalign{\hrule height 2pt}
 \end{tabular}
 \end{center}
 
@@ -354,7 +374,7 @@
 
 \sectionbox{输入格式}{T2-2}
 
-从文件 $\boldsymbol{string.in}$ 中读入数据。
+从文件 \filename{string.in} 中读入数据。
 
 输入的第一行包含一个正整数 $n$。
 
@@ -362,7 +382,7 @@
 
 \sectionbox{输出格式}{T2-3}
 
-输出到文件 $\boldsymbol{string.out}$ 中。
+输出到文件 \filename{string.out} 中。
 
 输出一行一个整数，表示小 R 最少需要修改多少个位置的字符，才能将 $S$ 改成回文串。
 
@@ -379,13 +399,13 @@
 2
 \end{lstlisting}
 
+\clearpage % 排版
+
 \sectionbox{样例1解释}{T2-6}
 
 小 R 的字符串 $S$ 由 $3$ 段构成：第 $1$ 段由 $2$ 个 \texttt{a} 组成，第 $2$ 段由 $2$ 个 \texttt{b} 组成，第 $3$ 段由 $1$ 个 \texttt{c} 组成，依次拼接得到 $S=\mathtt{aabbc}$。
 
 小 R 可以将最后一个字符 \texttt{c} 和倒数第二个字符 \texttt{b} 都改为 \texttt{a}，得到回文串 \texttt{aabaa}，共修改 $2$ 个位置的字符。可以证明，小 R 最少需要修改 $2$ 个位置的字符，才能将 $S$ 改成回文串。
-
-\clearpage % ！！！找到合适尺寸后移除
 
 \sectionbox{样例2输入}{T2-7}
 \begin{lstlisting}
@@ -419,22 +439,22 @@
 3000000000
 \end{lstlisting}
 
+\clearpage % 排版
+
 \sectionbox{样例4}{T2-12}
-见题目目录下的 $\boldsymbol{string/4.in}$ 与 $\boldsymbol{string/4.ans}$。
+见题目目录下的 \filename{string/4.in} 与 \filename{string/4.ans}。
 
 该样例满足测试点 $10\sim 12$ 的约束条件。
 
 \sectionbox{样例5}{T2-13}
-见题目目录下的 $\boldsymbol{string/5.in}$ 与 $\boldsymbol{string/5.ans}$。
+见题目目录下的 \filename{string/5.in} 与 \filename{string/5.ans}。
 
 该样例满足测试点 $13\sim 16$ 的约束条件。
 
 \sectionbox{样例6}{T2-14}
-见题目目录下的 $\boldsymbol{string/6.in}$ 与 $\boldsymbol{string/6.ans}$。
+见题目目录下的 \filename{string/6.in} 与 \filename{string/6.ans}。
 
 该样例满足测试点 $19\sim 21$ 的约束条件。
-
-\clearpage % ！！！找到合适尺寸后移除
 
 \sectionbox{数据范围}{T2-15}
 
@@ -450,10 +470,10 @@
 \begin{center}
 \renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & $n\le$ & $\max_{i=1}^{n} a_i\le$ \\
-    \noalign{\hrule height 1pt}
+    \noalign{\hrule height 1.2pt}
 
     1 & 1 & \multirow{2}{*}{5} \\
     \cline{1-2}
@@ -478,7 +498,7 @@
     \cline{1-1}\cline{3-3}
     22 $\sim$ 25 & & $10^9$ \\
 
-    \noalign{\hrule height 1.5pt}
+    \noalign{\hrule height 2pt}
 \end{tabular}
 \end{center}
 
@@ -496,7 +516,7 @@
 
 \sectionbox{输入格式}{T3-2}
 
-从文件 $\boldsymbol{and.in}$ 中读入数据。
+从文件 \filename{and.in} 中读入数据。
 
 输入的第一行包含两个正整数 $n,m$。
 
@@ -504,7 +524,7 @@
 
 \sectionbox{输出格式}{T3-3}
 
-输出到文件 $\boldsymbol{and.out}$ 中。
+输出到文件 \filename{and.out} 中。
 
 输出一行一个非负整数，表示小 R 能选出的 $m$ 个数的按位与的最大值。
 
@@ -532,13 +552,13 @@
 
 因此，小 R 能选出的 $m$ 个数的按位与的最大值为 $12$。
 
+\clearpage % 排版
+
 \sectionbox{样例2输入}{T3-7}
 \begin{lstlisting}
 5 3
 31 3 1 15 7
 \end{lstlisting}
-
-\clearpage % ！！！找到合适尺寸后移除
 
 \sectionbox{样例2输出}{T3-8}
 \begin{lstlisting}
@@ -550,17 +570,17 @@
 若小 R 选择 $31,15,7$，则按位与的值为 $31\mathbin{\mathrm{and}}15\mathbin{\mathrm{and}}7=7$。可以证明，小 R 能选出的 $m$ 个数的按位与的最大值为 $7$。
 
 \sectionbox{样例3}{T3-10}
-见题目目录下的 $\boldsymbol{and/3.in}$ 与 $\boldsymbol{and/3.ans}$。
+见题目目录下的 \filename{and/3.in} 与 \filename{and/3.ans}。
 
 该样例满足测试点 $8\sim 10$ 的约束条件。
 
 \sectionbox{样例4}{T3-11}
-见题目目录下的 $\boldsymbol{and/4.in}$ 与 $\boldsymbol{and/4.ans}$。
+见题目目录下的 \filename{and/4.in} 与 \filename{and/4.ans}。
 
 该样例满足测试点 $14,15$ 的约束条件。
 
 \sectionbox{样例5}{T3-12}
-见题目目录下的 $\boldsymbol{and/5.in}$ 与 $\boldsymbol{and/5.ans}$。
+见题目目录下的 \filename{and/5.in} 与 \filename{and/5.ans}。
 
 该样例满足测试点 $18,19$ 的约束条件。
 
@@ -578,10 +598,10 @@
 \begin{center}
 \renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & $n\le$ & $m$ & $\max_{i=1}^n a_i<$ & 特殊性质\\
-    \noalign{\hrule height 1pt}
+    \noalign{\hrule height 1.2pt}
 
     $1\sim 5$ & 20 & $\le n$ & \multirow{7}{*}{$2^{20}$} & \multirow{5}{*}{无} \\
     \cline{1-3}
@@ -603,7 +623,7 @@
     \cline{1-1}\cline{4-4}
     $20$ & & & $2^{30}$ & \\
 
-    \noalign{\hrule height 1.5pt}
+    \noalign{\hrule height 2pt}
 \end{tabular}
 \end{center}
 
@@ -640,7 +660,7 @@
 
 \sectionbox{输入格式}{T4-2}
 
-从文件 $\boldsymbol{card.in}$ 中读入数据。
+从文件 \filename{card.in} 中读入数据。
 
 输入的第一行包含两个正整数 $n,m$，分别表示牌的数量和点数种类数。
 
@@ -648,7 +668,7 @@
 
 \sectionbox{输出格式}{T4-3}
 
-输出到文件 $\boldsymbol{card.out}$ 中。
+输出到文件 \filename{card.out} 中。
 
 输出一行 $m$ 个非负整数，其中第 $i$（$1\le i\le m$）个整数表示在所有 $n$ 局游戏中，有多少局结束时桌面上留有点数为 $i$ 的牌。
 
@@ -702,24 +722,24 @@
 \end{lstlisting}
 
 \sectionbox{样例3}{T4-9}
-见题目目录下的 $\boldsymbol{card/3.in}$ 与 $\boldsymbol{card/3.ans}$。
+见题目目录下的 \filename{card/3.in} 与 \filename{card/3.ans}。
 
 该样例满足测试点 $4\sim 6$ 的约束条件。
 
+\clearpage % 排版
+
 \sectionbox{样例4}{T4-10}
-见题目目录下的 $\boldsymbol{card/4.in}$ 与 $\boldsymbol{card/4.ans}$。
+见题目目录下的 \filename{card/4.in} 与 \filename{card/4.ans}。
 
 该样例满足测试点 $7\sim 9$ 的约束条件。
 
 \sectionbox{样例5}{T4-11}
-见题目目录下的 $\boldsymbol{card/5.in}$ 与 $\boldsymbol{card/5.ans}$。
+见题目目录下的 \filename{card/5.in} 与 \filename{card/5.ans}。
 
 该样例满足测试点 $15\sim 17$ 的约束条件。
 
-\clearpage % ！！！找到合适尺寸后移除
-
 \sectionbox{样例6}{T4-12}
-见题目目录下的 $\boldsymbol{card/6.in}$ 与 $\boldsymbol{card/6.ans}$。
+见题目目录下的 \filename{card/6.in} 与 \filename{card/6.ans}。
 
 该样例满足测试点 $21,22$ 的约束条件。
 
@@ -738,10 +758,10 @@
 \begin{center}
 \renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & $n\le$ & $m\le$ & 特殊性质\\
-    \noalign{\hrule height 1pt}
+    \noalign{\hrule height 1.2pt}
 
     $1\sim 3$ & 5 & 2 & \multirow{2}{*}{无} \\
     \cline{1-3}
@@ -763,7 +783,7 @@
     \cline{1-3}
     $23\sim 25$ & $5\times 10^5$ & $3\times 10^5$ & \\
 
-    \noalign{\hrule height 1.5pt}  %11
+    \noalign{\hrule height 2pt}  %11
 \end{tabular}
 \end{center}
 

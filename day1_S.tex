@@ -1,6 +1,6 @@
 \documentclass[11pt, a4paper]{article}
 
-\usepackage[a4paper, margin=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage[a4paper, margin=2.5cm, top=2.76cm, bottom=2.2cm]{geometry}
 \usepackage[UTF8,fontset=mac]{ctex}
 \usepackage{fontspec}
 \usepackage{amsmath, amssymb, amsthm}
@@ -18,31 +18,53 @@
 \usepackage{graphicx}     % 图片导入
 \usepackage{float}        % 动态格式
 \usepackage{multirow}
-\usepackage{fontspec}
+\usepackage{bookmark}
 
 % 字体
-\setmonofont{Consolas}
+\makeatletter
+\renewcommand\normalsize{%
+  \@setfontsize\normalsize{12pt}{14pt}%
+}
+\makeatother
+\normalsize
+\newfontfamily\filenamefont[
+    Path = ./fonts/,
+    UprightFont = {lmroman10-bolditalic.otf}
+]{Latin Modern Roman}
+\DeclareTextFontCommand{\filename}{\filenamefont}
+\setmonofont[
+    Path = ./fonts/
+]{FiraMono-Regular.ttf}
 \setCJKmainfont[
-    UprightFont = {Songti SC Light},
-    BoldFont = {Heiti SC Medium}
-]{Songti SC}
+    Path = ./fonts/,
+    UprightFont = SIMSUN.TTC,
+    BoldFont = SIMHEI.TTF
+]{SIMSUN.TTC}
+\newfontfamily\LMRomanSeventeen[
+    Path = ./fonts/
+]{lmroman17-regular.otf}
+\newCJKfontfamily\SimHeiFont[
+    Path = ./fonts/
+]{SIMHEI.TTF}
 \newcommand{\heitiBold}[1]{%
-    \raisebox{-0.04em}{\textbf{#1}}%
+    {\textbf{#1}}%
 }
 \newcommand{\Bunderdot}[1]{% 加粗 + 下加点
-    \CJKunderdot{\raisebox{-0.04em}{\textbf{#1}}}
+    \CJKunderdot{{\textbf{#1}}}
 }
-\newCJKfontfamily{\kaiti}{Kaiti SC}
+\newCJKfontfamily{\kaiti}[
+    Path = ./fonts/
+]{SIMKAI.TTF}
 
 % 一级标题：居中、大号、加粗
 \titleformat{\section}
-    {\centering\Large\bfseries}
+    {\centering\bfseries\fontsize{18bp}{20bp}\selectfont}
     {\thesection}
-    {1em}
+    {0em}
     {}
 % 二级标题：左对齐、较大、加粗
 \titleformat{\subsection}
-    {\large\bfseries}
+    {\bfseries\fontsize{13pt}{16pt}\selectfont}
     {}
     {0pt}
     {【}
@@ -52,10 +74,10 @@
 \pagestyle{fancy}
 \fancyhf{}
 \newcommand{\currentproblem}{}% 当前题目的中文名称
-\fancyhead[L]{\small 2026 CCF 非专业级软件能力认证 CSP-J/S 2026 第二轮} % 左上角：考试名称
-\fancyhead[R]{\small 提高组\ \currentproblem} % 右上角：组别 + 当前题目名称
+\fancyhead[L]{\fontsize{10pt}{11pt}\selectfont 2026 CCF 非专业级软件能力认证 CSP-J/S 2026 第二轮} % 左上角：考试名称
+\fancyhead[R]{\fontsize{10pt}{11pt}\selectfont 提高组\ \currentproblem} % 右上角：组别 + 当前题目名称 (for CSP)
 \fancyfoot[C]{%
-    \small 第 \thepage\ 页 \hspace{1em} 共 \textcolor{blue}{\pdfpagerefbox} 页
+    \fontsize{10pt}{11pt}\selectfont 第 \thepage\ 页 \hspace{1.3em} 共 \textcolor{blue}{\pdfpagerefbox} 页
 } % 页脚：总页数用蓝色显示
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
@@ -73,27 +95,27 @@
     \clearpage
     \pdfbookmark[0]{#1（#2）}{#2}%
     \renewcommand{\currentproblem}{#1（#2）}%
-    \section*{#1 (#2)}%
+    \section*{{\SimHeiFont #1}{\LMRomanSeventeen （#2）}}%
 }
 % 题目内部标题作为二级 subsection
 \newcommand{\sectionbox}[2]{
-    \vspace{1.3em}%
-    \noindent\hspace*{1em}%
+    \vspace{1.7em}%
     \pdfbookmark[1]{#1}{#2}%
-    {\large\bfseries【#1】}\par
-    \vspace{0.4em}%
+    \noindent\hspace*{1em}%
+    {\bfseries\fontsize{13bp}{16bp}\selectfont【#1】}\par
+    \vspace{0.7em}%
 }
 % 第一个题目内部标题
 \newcommand{\sectionboxfirst}[2]{%
-    \noindent\hspace*{1em}%
     \pdfbookmark[1]{#1}{#2}%
-    {\large\bfseries【#1】}\par
-    \vspace{0.4em}%
+    \noindent\hspace*{1em}%
+    {\bfseries\fontsize{13pt}{16pt}\selectfont【#1】}\par
+    \vspace{0.6em}%
 }
 
 % 配置代码块样式 (Consolas字体, 行号, 语法高亮)
 \lstset{
-    basicstyle=\ttfamily\small,
+    basicstyle=\ttfamily,
     frame=single,
     rulecolor=\color{blue},
     framerule=0.4pt,
@@ -102,9 +124,9 @@
     commentstyle=\color{green!60!black},
     stringstyle=\color{red},
     numbers=left,
-    numberstyle=\footnotesize\color{gray}\texttt,
-    numbersep=8pt,
-    xleftmargin=1.5em,
+    numberstyle=\fontsize{10pt}{11pt}\selectfont\color{gray}\texttt,
+    numbersep=10pt,
+    xleftmargin=1em,
     framexleftmargin=0pt,
     tabsize=4,
     columns=fixed,
@@ -115,13 +137,13 @@
 \setlist[itemize]{
     itemsep=0pt,
     parsep=0pt,
-    topsep=2pt,
+    topsep=0pt,
     partopsep=0pt
 }
 \setlist[enumerate]{
     itemsep=0pt,
     parsep=0pt,
-    topsep=2pt,
+    topsep=0pt,
     partopsep=0pt
 }
 
@@ -137,23 +159,21 @@
 \thispagestyle{firstpage}
 
 \begin{center}
-    {\Huge \heitiBold{2026 CCF 非专业级软件能力认证}}\\[1.5em]
-    {\Huge CSP-J/S 2026 \heitiBold{第二轮}}\\[1em]
-    {\Huge\kaiti 提高组}\\[0.5em]
-    {\Large 时间: 2026年10月31日 14:30 $\sim$ 18:30}
+    {\fontsize{22bp}{24bp}\selectfont \heitiBold{2026 CCF 非专业级软件能力认证}}\\[1.5em]
+    {\fontsize{22bp}{24bp}\selectfont CSP-J/S 2026 \heitiBold{第二轮}}\\[1.2em]
+    {\fontsize{22bp}{24bp}\kaiti 提高组}\\[1em]
+    {\fontsize{15bp}{24bp}\selectfont \textbf{时间: }2026\textbf{年}10\textbf{月}31\textbf{日} 14:30 $\sim$ 18:30}
 \end{center}
-
-\vspace{1em}
 
 \noindent
 \begin{tabular}{|p{3cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|}
     \hline
     题目名称 & 能量水晶 & 地铁 & 迁徙 & 研发基地 \\ \hline
     题目类型 & 传统型 & 传统型 & 传统型 & 传统型 \\ \hline
-    目录 & \texttt{crystal} & \texttt{subway} & \texttt{migrate} & \texttt{hub} \\ \hline
-    可执行文件名 & \texttt{crystal} & \texttt{subway} & \texttt{migrate} & \texttt{hub} \\ \hline
-    输入文件名 & \texttt{crystal.in} & \texttt{subway.in} & \texttt{migrate.in} & \texttt{hub.in} \\ \hline
-    输出文件名 & \texttt{crystal.out} & \texttt{subway.out} & \texttt{migrate.out} & \texttt{hub.out} \\ \hline
+    目录 & \fontsize{11pt}{13pt}\texttt{crystal} & \fontsize{11pt}{13pt}\texttt{subway} & \fontsize{11pt}{13pt}\texttt{migrate} & \fontsize{11pt}{13pt}\texttt{hub} \\ \hline
+    可执行文件名 & \fontsize{11pt}{13pt}\texttt{crystal} & \fontsize{11pt}{13pt}\texttt{subway} & \fontsize{11pt}{13pt}\texttt{migrate} & \fontsize{11pt}{13pt}\texttt{hub} \\ \hline
+    输入文件名 & \fontsize{11pt}{13pt}\texttt{crystal.in} & \fontsize{11pt}{13pt}\texttt{subway.in} & \fontsize{11pt}{13pt}\texttt{migrate.in} & \fontsize{11pt}{13pt}\texttt{hub.in} \\ \hline
+    输出文件名 & \fontsize{11pt}{13pt}\texttt{crystal.out} & \fontsize{11pt}{13pt}\texttt{subway.out} & \fontsize{11pt}{13pt}\texttt{migrate.out} & \fontsize{11pt}{13pt}\texttt{hub.out} \\ \hline
     每个测试点时限 & 1.0秒 & 1.0秒 & 1.0秒 & 3.0秒 \\ \hline
     内存限制 & 1024 MiB & 1024 MiB & 1024 MiB & 1024 MiB \\ \hline
     测试点数目 & 20 & 25 & 25 & 20 \\ \hline
@@ -169,7 +189,7 @@
 \noindent
 \begin{tabular}{|p{3cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|}
     \hline
-    对于 C++ 语言 & \texttt{crystal.cpp} & \texttt{subway.cpp} & \texttt{migrate.cpp} & \texttt{hub.cpp} \\ \hline
+    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{crystal.cpp} & \fontsize{11pt}{13pt}\texttt{subway.cpp} & \fontsize{11pt}{13pt}\texttt{migrate.cpp} & \fontsize{11pt}{13pt}\texttt{hub.cpp} \\ \hline
 \end{tabular}
 
 \vspace{0.5em}
@@ -181,13 +201,13 @@
 \noindent
 \begin{tabular}{|p{3.0cm}|>{\centering\arraybackslash}p{12.1cm}|}
     \hline
-    对于 C++ 语言 & \texttt{-O2 -std=c++14 -static} \\ \hline
+    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \texttt{-O2 -std=c++14 -static} \\ \hline
 \end{tabular}
 
-\vspace{1em}
+\vspace{0.8em}
 
 \Bunderdot{注意事项（请仔细阅读）}
-\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=4pt]
+\begin{enumerate}[label=\arabic*.]
     \item 文件名（程序名和输入输出文件名）必须使用英文小写。
     \item \texttt{main()} 函数的返回值类型必须是 \texttt{int}，程序正常结束时的返回值必须是 0。
     \item 若无特殊说明，结果的比较方式为全文比较（过滤行末空格及文末换行）。
@@ -215,7 +235,7 @@
 
 \sectionbox{输入格式}{T1-2}
 
-从文件 $\boldsymbol{crystal.in}$ 中读入数据。
+从文件 \filename{crystal.in} 中读入数据。
 
 输入的第一行包含一个正整数 $n$ 和一个非负整数 $m$，分别表示能量水晶的数量和最多可以进行的操作次数。
 
@@ -223,7 +243,7 @@
 
 \sectionbox{输出格式}{T1-3}
 
-输出到文件 $\boldsymbol{crystal.out}$ 中。
+输出到文件 \filename{crystal.out} 中。
 
 输出一行一个正整数，表示进行至多 $m$ 次操作后，小 R 最多能用多少颗能量水晶合成一颗大水晶。
 
@@ -241,6 +261,8 @@
 \sectionbox{样例1解释}{T1-6}
 小 R 有 $5$ 颗能量水晶，能量值分别为 $1,2,4,8,9$。他可以对能量值为 $1$ 和 $2$ 的水晶分别操作 $3$ 次和 $2$ 次，使原来能量值为 $1,2,4$ 的三颗水晶的能量值都变成 $4$，共进行 $5$ 次操作。因此小 R 可以用 $3$ 颗能量水晶合成一颗大水晶。
 
+\clearpage
+
 \sectionbox{样例2输入}{T1-7}
 \begin{lstlisting}
 5 8
@@ -253,12 +275,12 @@
 \end{lstlisting}
 
 \sectionbox{样例3}{T1-9}
-见题目目录下的 $\boldsymbol{crystal/3.in}$ 与 $\boldsymbol{crystal/3.ans}$。
+见题目目录下的 \filename{crystal/3.in} 与 \filename{crystal/3.ans}。
 
 该样例满足测试点 $8,9$ 的约束条件。
 
 \sectionbox{样例4}{T1-10}
-见题目目录下的 $\boldsymbol{crystal/4.in}$ 与 $\boldsymbol{crystal/4.ans}$。
+见题目目录下的 \filename{crystal/4.in} 与 \filename{crystal/4.ans}。
 
 该样例满足测试点 $10\sim 12$ 的约束条件。
 
@@ -273,10 +295,10 @@
 \vspace{0.5em}
 \noindent
 \begin{center}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & $n\le$ & $m\le$ & $\max_{i=1}^{n} |a_i|\le$ & 特殊性质 \\
     \noalign{\hrule height 1.5pt}
     $1,2$ & $5$ & $10$ & \multirow{2}{*}{20} & \multirow{5}{*}{无} \\
@@ -295,7 +317,7 @@
     \cline{1-1}\cline{5-5}
     $19,20$ & & & & 无 \\
     \cline{1-1}\cline{5-5}
-    \noalign{\hrule height 1.5pt}
+    \noalign{\hrule height 2pt}
 \end{tabular}
 \end{center}
 
@@ -321,7 +343,7 @@ B 市共有 $n$ 条地铁线路，编号为 $1$ 到 $n$，其中第 $i$（$1 \le
 
 \sectionbox{输入格式}{T2-2}
 
-从文件 $\boldsymbol{subway.in}$ 中读入数据。
+从文件 \filename{subway.in} 中读入数据。
 
 输入的第一行包含五个非负整数 $c,n,m,d,q$，分别表示测试点编号、地铁线路数、地铁站数、每个地铁站最多被几条线路经过，以及出行计划数。特别地，若 $c=0$，则该测试点为样例。
 
@@ -333,7 +355,7 @@ B 市共有 $n$ 条地铁线路，编号为 $1$ 到 $n$，其中第 $i$（$1 \le
 
 \sectionbox{输出格式}{T2-3}
 
-输出到文件 $\boldsymbol{subway.out}$ 中。
+输出到文件 \filename{subway.out} 中。
 
 输出 $q$ 行，其中第 $r$（$1 \le r \le q$）行包含一个非负整数，表示第 $r$ 个出行计划的最小总步行时间。
 
@@ -401,31 +423,29 @@ w_2+t_{2,1}+t_{2,2}+w_3=16.
 $$
 
 \sectionbox{样例3}{T2-10}
-见题目目录下的 $\boldsymbol{subway/3.in}$ 与 $\boldsymbol{subway/3.ans}$。
+见题目目录下的 \filename{subway/3.in} 与 \filename{subway/3.ans}。
 
 该样例满足测试点 $4\sim 6$ 的约束条件。
 
 \sectionbox{样例4}{T2-11}
-见题目目录下的 $\boldsymbol{subway/4.in}$ 与 $\boldsymbol{subway/4.ans}$。
+见题目目录下的 \filename{subway/4.in} 与 \filename{subway/4.ans}。
 
 该样例满足测试点 $9\sim 11$ 的约束条件。
 
 \sectionbox{样例5}{T2-12}
-见题目目录下的 $\boldsymbol{subway/5.in}$ 与 $\boldsymbol{subway/5.ans}$。
+见题目目录下的 \filename{subway/5.in} 与 \filename{subway/5.ans}。
 
 该样例满足测试点 $12\sim 15$ 的约束条件。
 
 \sectionbox{样例6}{T2-13}
-见题目目录下的 $\boldsymbol{subway/6.in}$ 与 $\boldsymbol{subway/6.ans}$。
+见题目目录下的 \filename{subway/6.in} 与 \filename{subway/6.ans}。
 
 该样例满足测试点 $16\sim 19$ 的约束条件。
 
 \sectionbox{样例7}{T2-14}
-见题目目录下的 $\boldsymbol{subway/7.in}$ 与 $\boldsymbol{subway/7.ans}$。
+见题目目录下的 \filename{subway/7.in} 与 \filename{subway/7.ans}。
 
 该样例满足测试点 $22,23$ 的约束条件。
-
-\clearpage % ！！！找到合适尺寸后移除
 
 \sectionbox{数据范围}{T2-15}
 
@@ -445,10 +465,10 @@ $$
 \vspace{0.5em}
 \noindent
 \begin{center}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & $n\le$ & $\sum_{i=1}^{n} k_i\le$ & $d\le$ & $q\le$ & 特殊性质 \\
     \noalign{\hrule height 1.5pt}
     $1\sim3$ & 3 & 10 & \multirow{7}{*}{20} & 10 & \multirow{2}{*}{无} \\
@@ -468,11 +488,11 @@ $$
     $22,23$ & \multirow{2}{*}{500} & & 2 & & \\
     \cline{1-1}\cline{4-4}
     $24,25$ & & & 20 & & \\
-    \noalign{\hrule height 1.5pt}
+    \noalign{\hrule height 2pt}
 \end{tabular}
 \end{center}
 
-特殊性质 A：每条线路至多经过 $2$ 个地铁站，即对于所有 $i$（$1 \le i \le n$），均有 $k_i \le 2$。
+特殊性质 A：每条线路至多经过 $2$ 个地铁站，即对于所有 $i\ (1 \le i \le n)$，均有 $k_i \le 2$。
 
 特殊性质 B：对于所有线路经过的所有地铁站，从站厅走到对应线路站台的步行时间都相同，即存在正整数 $T$，使得对于所有 $i,j$（$1 \le i \le n$，$1 \le j \le k_i$），均有 $t_{i,j}=T$。
 
@@ -494,7 +514,7 @@ $$
 
 \sectionbox{输入格式}{T3-2}
 
-从文件 $\boldsymbol{migrate.in}$ 中读入数据。
+从文件 \filename{migrate.in} 中读入数据。
 
 \Bunderdot{本题包含多组测试数据。}
 
@@ -509,7 +529,7 @@ $$
 
 \sectionbox{输出格式}{T3-3}
 
-输出到文件 $\boldsymbol{migrate.out}$ 中。
+输出到文件 \filename{migrate.out} 中。
 
 对于每组测试数据，输出一行一个非负整数，表示双径岛屿对的数量。
 
@@ -560,22 +580,22 @@ $$
 对于第二组测试数据，仅有 $1$ 个双径岛屿对 $(1,4)$。从第 $1$ 座岛屿到第 $4$ 座岛屿有两条长度最短的路径，分别为 $1 \to 2 \to 4$ 和 $1 \to 3 \to 4$。第 $5$ 座和第 $6$ 座岛屿均无法到达任何其他岛屿。
 
 \sectionbox{样例3}{T3-10}
-见题目目录下的 $\boldsymbol{migrate/3.in}$ 与 $\boldsymbol{migrate/3.ans}$。
+见题目目录下的 \filename{migrate/3.in} 与 \filename{migrate/3.ans}。
 
 该样例满足测试点 $3\sim 6$ 的约束条件。
 
 \sectionbox{样例4}{T3-11}
-见题目目录下的 $\boldsymbol{migrate/4.in}$ 与 $\boldsymbol{migrate/4.ans}$。
+见题目目录下的 \filename{migrate/4.in} 与 \filename{migrate/4.ans}。
 
 该样例满足测试点 $11,12$ 的约束条件。
 
 \sectionbox{样例5}{T3-12}
-见题目目录下的 $\boldsymbol{migrate/5.in}$ 与 $\boldsymbol{migrate/5.ans}$。
+见题目目录下的 \filename{migrate/5.in} 与 \filename{migrate/5.ans}。
 
 该样例满足测试点 $15\sim18$ 的约束条件。
 
 \sectionbox{样例6}{T3-13}
-见题目目录下的 $\boldsymbol{migrate/6.in}$ 与 $\boldsymbol{migrate/6.ans}$。
+见题目目录下的 \filename{migrate/6.in} 与 \filename{migrate/6.ans}。
 
 该样例满足测试点 $19\sim21$ 的约束条件。
 
@@ -592,10 +612,10 @@ $$
 \vspace{0.5em}
 \noindent
 \begin{center}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & $N\le$ & 特殊性质\\
     \noalign{\hrule height 1.5pt}
     $1,2$ & 9 & \multirow{3}{*}{无} \\
@@ -613,7 +633,7 @@ $$
     $19\sim21$ & $2\times10^5$ & \multirow{2}{*}{无} \\
     \cline{1-2}
     $12\sim25$ & $2\times10^6$ & \\
-    \noalign{\hrule height 1.5pt}
+    \noalign{\hrule height 2pt}
 \end{tabular}
 \end{center}
 
@@ -641,7 +661,7 @@ $$
 
 \sectionbox{输入格式}{T4-2}
 
-从文件 $\boldsymbol{hub.in}$ 中读入数据。
+从文件 \filename{hub.in} 中读入数据。
 
 \Bunderdot{本题包含多组测试数据。}
 
@@ -656,9 +676,11 @@ $$
 
 \sectionbox{输出格式}{T4-2}
 
-输出到文件 $\boldsymbol{hub.out}$ 中。
+输出到文件 \filename{hub.out} 中。
 
 对于每组测试数据，输出一行一个非负整数，表示所有合理的建造方案的通勤半径的最小值。
+
+\clearpage
 
 \sectionbox{样例1输入}{T4-3}
 \begin{lstlisting}
@@ -703,22 +725,24 @@ $$
 对于第二组测试数据，一种合理的建造方案为 $S=\{2,7,9\}$，其中第 $2$ 座城市单独构成一个连通块，第 $7$ 座和第 $9$ 座城市构成一个连通块。该建造方案的通勤半径为 $2$。
 
 \sectionbox{样例2}{T4-6}
-见题目目录下的 $\boldsymbol{hub/2.in}$ 与 $\boldsymbol{hub/2.ans}$。
+见题目目录下的 \filename{hub/2.in} 与 \filename{hub/2.ans}。
+
+\clearpage
 
 该样例满足测试点 $2,3$ 的约束条件。
 
 \sectionbox{样例3}{T4-7}
-见题目目录下的 $\boldsymbol{hub/3.in}$ 与 $\boldsymbol{hub/3.ans}$。
+见题目目录下的 \filename{hub/3.in} 与 \filename{hub/3.ans}。
 
 该样例满足测试点 $8$ 的约束条件。
 
 \sectionbox{样例4}{T4-8}
-见题目目录下的 $\boldsymbol{hub/4.in}$ 与 $\boldsymbol{hub/4.ans}$。
+见题目目录下的 \filename{hub/4.in} 与 \filename{hub/4.ans}。
 
 该样例满足测试点 $11,12$ 的约束条件。
 
 \sectionbox{样例5}{T4-9}
-见题目目录下的 $\boldsymbol{hub/5.in}$ 与 $\boldsymbol{hub/5.ans}$。
+见题目目录下的 \filename{hub/5.in} 与 \filename{hub/5.ans}。
 
 该样例满足测试点 $13,14$ 的约束条件。
 
@@ -735,10 +759,10 @@ $$
 \vspace{0.5em}
 \noindent
 \begin{center}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1}
 \setlength{\arrayrulewidth}{0.5pt}
-\begin{tabular}{c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c!{\vrule width 0.6pt}c}
-    \noalign{\hrule height 1.5pt}
+\begin{tabular}{@{}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c!{\vrule width 0.5pt}c@{}}
+    \noalign{\hrule height 2pt}
     测试点编号 & $n\le$ & $N\le$ & $k\le$ & 特殊性质 \\
     \noalign{\hrule height 1.5pt}
     1 & 5 & 15 & 5 & \multirow{7}{*}{无} \\
@@ -762,7 +786,7 @@ $$
     $16,17$ & & & $5\times10^5$ & \\
     \cline{1-4}
     $18\sim20$ & $10^6$ & $2\times10^6$ & $10^6$ & \\
-    \noalign{\hrule height 1.5pt}  %11
+    \noalign{\hrule height 2pt}  %11
 \end{tabular}
 \end{center}
 
