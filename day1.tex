@@ -1,7 +1,7 @@
-\documentclass[11pt, a4paper]{article}
+\documentclass[12pt, a4paper]{article}
 
-\usepackage[a4paper, margin=2.5cm, top=2.76cm, bottom=2.2cm]{geometry}
-\usepackage[UTF8,fontset=mac]{ctex}
+\usepackage[a4paper, margin=2.5cm, top=2.78cm, headsep=25.43pt, bottom=2.2cm]{geometry}
+\usepackage[UTF8,fontset=none]{ctex}
 \usepackage{fontspec}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{booktabs}
@@ -21,12 +21,6 @@
 \usepackage{bookmark}
 
 % 字体
-\makeatletter
-\renewcommand\normalsize{%
-  \@setfontsize\normalsize{12pt}{14pt}%
-}
-\makeatother
-\normalsize
 \newfontfamily\filenamefont[
     Path = ./fonts/,
     UprightFont = {lmroman10-bolditalic.otf}
@@ -76,9 +70,9 @@
 \newcommand{\currentproblem}{}% 当前题目的中文名称
 \fancyhead[L]{\fontsize{10pt}{11pt}\selectfont 2026 全国青少年信息学奥林匹克联赛 CCF NOIP 2026} % 左上角：考试名称
 % \fancyhead[R]{\small 入门组\ \currentproblem} % 右上角：组别 + 当前题目名称 (for CSP)
-\fancyhead[R]{\fontsize{10pt}{11pt}\selectfont \currentproblem}
+\fancyhead[R]{\fontsize{10pt}{11pt}\selectfont \currentproblem\hspace*{-5.7bp}}
 \fancyfoot[C]{%
-    \fontsize{10pt}{11pt}\selectfont 第 \thepage\ 页 \hspace{1.3em} 共 \textcolor{blue}{\pdfpagerefbox} 页
+    \fontsize{10pt}{11pt}\selectfont 第 \thepage\ 页 \hspace{1.3em} 共 \textcolor{blue}{\pdfpagerefbox} 页%
 } % 页脚：总页数用蓝色显示
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
@@ -96,22 +90,21 @@
     \clearpage
     \pdfbookmark[0]{#1（#2）}{#2}%
     \renewcommand{\currentproblem}{#1（#2）}%
-    \section*{{\SimHeiFont #1}{\LMRomanSeventeen （#2）}}%
+    \begin{center}\hspace*{33.6pt}{\fontsize{18bp}{20bp}\selectfont\bfseries{\SimHeiFont #1}{\LMRomanSeventeen （#2）}}\end{center}%
 }
 % 题目内部标题作为二级 subsection
-\newcommand{\sectionbox}[2]{
-    \vspace{1.7em}%
+\newcommand{\sectionbox}[2]{%
+    \vspace{19.75pt}%
     \pdfbookmark[1]{#1}{#2}%
-    \noindent\hspace*{1em}%
-    {\bfseries\fontsize{13bp}{16bp}\selectfont【#1】}\par
-    \vspace{0.7em}%
+    \noindent{\SimHeiFont\fontsize{13bp}{16bp}\selectfont\rule{0pt}{15.4bp}\hspace*{1em}【#1】}\par
+    \vspace{7.7pt}%
 }
 % 第一个题目内部标题
 \newcommand{\sectionboxfirst}[2]{%
+    \vspace{3.2pt}%
     \pdfbookmark[1]{#1}{#2}%
-    \noindent\hspace*{1em}%
-    {\bfseries\fontsize{13pt}{16pt}\selectfont【#1】}\par
-    \vspace{0.6em}%
+    \noindent{\SimHeiFont\fontsize{13pt}{16pt}\selectfont\hspace*{1em}【#1】}\par
+    \vspace{7.8pt}%
 }
 
 % 配置代码块样式 (Consolas字体, 行号, 语法高亮)
@@ -148,6 +141,10 @@
     partopsep=0pt
 }
 
+\setlist[itemize,1]{leftmargin=3em}
+\setlist[enumerate,1]{leftmargin=3em}
+\lstset{belowskip=5.3pt}
+
 \xeCJKsetup{
   underdot/boxdepth = 0pt
 }
@@ -157,62 +154,64 @@
 \begin{document}
 
 % ------------------ Page 1: 首页须知 ------------------
+\newgeometry{a4paper, margin=2.5cm, top=2.52cm, bottom=2.2cm}
 \thispagestyle{firstpage}
+\setlength{\tabcolsep}{5pt}
 
 \begin{center}
-    {\fontsize{22bp}{24bp}\selectfont \heitiBold{2026 全国青少年信息学奥林匹克联赛}}\\[1.5em]
-    {\fontsize{22bp}{24bp}\selectfont CCF NOIP 2026}\\[1em]
+    {\fontsize{22bp}{24bp}\selectfont \heitiBold{2026 全国青少年信息学奥林匹克联赛}}\\[18.5pt]
+    {\fontsize{22bp}{24bp}\selectfont CCF NOIP 2026}\\[13.9pt]
     % {\fontsize{22pt}{24pt}\kaiti 入门组}\\[1em] % for CSP
-    {\fontsize{15bp}{24bp}\selectfont \textbf{时间: }2026\textbf{年}11\textbf{月}28\textbf{日} 08:30 $\sim$ 13:00}
+    {\fontsize{15bp}{24bp}\selectfont \textbf{时间：}2026\hspace{4.5pt}\textbf{年}11\hspace{4.5pt}\textbf{月}28\hspace{4.5pt}\textbf{日} 08:30 $\sim$ 13:00}
 \end{center}
 
 \noindent
-\begin{tabular}{|p{3cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|}
+\begin{tabular}{|p{3.2cm}|p{2.74cm}|p{2.74cm}|p{2.74cm}|p{2.74cm}|}
     \hline
     题目名称 & 和弦 & 勇者 & 青鸟 & 拆弹 \\ \hline
     题目类型 & 传统型 & 传统型 & 传统型 & 传统型 \\ \hline
-    目录 & \fontsize{11pt}{13pt}\texttt{chord} & \fontsize{11pt}{13pt}\texttt{brave} & \fontsize{11pt}{13pt}\texttt{bird} & \fontsize{11pt}{13pt}\texttt{bomb} \\ \hline
-    可执行文件名 & \fontsize{11pt}{13pt}\texttt{chord} & \fontsize{11pt}{13pt}\texttt{brave} & \fontsize{11pt}{13pt}\texttt{bird} & \fontsize{11pt}{13pt}\texttt{bomb} \\ \hline
-    输入文件名 & \fontsize{11pt}{13pt}\texttt{chord.in} & \fontsize{11pt}{13pt}\texttt{brave.in} & \fontsize{11pt}{13pt}\texttt{bird.in} & \fontsize{11pt}{13pt}\texttt{bomb.in} \\ \hline
-    输出文件名 & \fontsize{11pt}{13pt}\texttt{chord.out} & \fontsize{11pt}{13pt}\texttt{brave.out} & \fontsize{11pt}{13pt}\texttt{bird.out} & \fontsize{11pt}{13pt}\texttt{bomb.out} \\ \hline
+    目录 & \small\texttt{chord} & \small\texttt{brave} & \small\texttt{bird} & \small\texttt{bomb} \\ \hline
+    可执行文件名 & \small\texttt{chord} & \small\texttt{brave} & \small\texttt{bird} & \small\texttt{bomb} \\ \hline
+    输入文件名 & \small\texttt{chord.in} & \small\texttt{brave.in} & \small\texttt{bird.in} & \small\texttt{bomb.in} \\ \hline
+    输出文件名 & \small\texttt{chord.out} & \small\texttt{brave.out} & \small\texttt{bird.out} & \small\texttt{bomb.out} \\ \hline
     每个测试点时限 & 1.0秒 & 1.0秒 & 5.0秒 & 4.0秒 \\ \hline
     内存限制 & 1024 MiB & 1024 MiB & 1024 MiB & 2048 MiB \\ \hline
     测试点数目 & 20 & 25 & 25 & 25 \\ \hline
     测试点是否等分 & 是 & 是 & 是 & 是 \\ \hline
 \end{tabular}
 
-\vspace{1em}
+\vspace{13pt}
 
-提交源程序文件名
+提交程序源文件名
 
-\vspace{0.5em}
+\vspace{10pt}
 
 \noindent
-\begin{tabular}{|p{3cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|}
+\begin{tabular}{|p{3.2cm}|p{2.74cm}|p{2.74cm}|p{2.74cm}|p{2.74cm}|}
     \hline
-    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{chord.cpp} & \fontsize{11pt}{13pt}\texttt{brave.cpp} & \fontsize{11pt}{13pt}\texttt{bird.cpp} & \fontsize{11pt}{13pt}\texttt{bomb.cpp} \\ \hline
+    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \small\texttt{chord.cpp} & \small\texttt{brave.cpp} & \small\texttt{bird.cpp} & \small\texttt{bomb.cpp} \\ \hline
 \end{tabular}
 
-\vspace{0.5em}
+\vspace{10pt}
 
 编译选项
 
-\vspace{0.5em}
+\vspace{10pt}
 
 \noindent
-\begin{tabular}{|p{3.0cm}|>{\centering\arraybackslash}p{12.1cm}|}
+\begin{tabular}{|p{3.2cm}|>{\centering\arraybackslash}p{11.89cm}|}
     \hline
-    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{-O2 -std=c++14 -static} \\ \hline
+    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \small\texttt{-O2 -std=c++14 -static} \\ \hline
 \end{tabular}
 
-\vspace{0.8em}
+\vspace{10.1pt}
 
 \Bunderdot{注意事项（请仔细阅读）}
 \begin{enumerate}[label=\arabic*.]
     \item 文件名（程序名和输入输出文件名）必须使用英文小写。
     \item \texttt{main} 函数的返回值类型必须是 \texttt{int}，程序正常结束时的返回值必须是 0。
     \item 若无特殊说明，结果的比较方式为全文比较（过滤行末空格及文末换行）。
-    \item 选手提交的程序源文件大小不得超过 100KiB。
+    \item 选手提交的程序源文件大小不得超过 100 KiB。
     \item 程序可使用的栈空间内存限制与题目的内存限制一致。
     \item 禁止在提交的程序源文件中改变编译器参数（如使用 \texttt{\#pragma} 命令），禁止使用系统结构相关指令（如内联汇编）或其他可能造成不公平的方法。
     \item 提交的程序源文件的放置位置请参考各省的具体要求。
@@ -221,6 +220,9 @@
     \item 全国统一评测时采用的机器配置为：Intel Core Ultra 9 285K CPU @ 3.70 GHz（关闭睿频与能效核），内存 96 GB。上述时限以此配置为准。
     \item 评测在当前最新公布的 NOI Linux 下进行，各语言的编译器版本以此为准。
 \end{enumerate}
+
+\restoregeometry
+\setlength{\tabcolsep}{6pt}
 
 % ------------------ Page 2: 和弦（chord） ------------------
 
@@ -347,7 +349,7 @@
     \noalign{\hrule height 1.2pt}
     $1\sim3$ & 10 & \multirow{2}{*}{无} \\
     \cline{1-2}
-    $4\sim9$ & 1000 & \\
+    $4\sim9$ & $1\,000$ & \\
     \cline{1-3}
     $10\sim12$ & \multirow{4}{*}{$10^9$} & A \\
     \cline{1-1}\cline{3-3}
@@ -373,9 +375,9 @@
 
 \sectionboxfirst{题目描述}{T2-1}
 
-小 Z 正在玩一个地牢闯关游戏。他需要操控一名勇者进入一座共有 $n$ 只魔物的直线型地牢。地牢可以视为一个无限长的数轴，其中第 $i$（$1 \le i \le n$）只魔物的攻击力为 $a_i$，位于坐标 $x_i$ 处。魔物沿数轴的正方向按编号依次排列，且坐标互不相同，即 $x_1 < x_2 < \cdots < x_n$。
+小 Z 正在玩一个地牢闯关游戏。他需要操控一名勇者进入一座共有 $n$ 只魔物的直线型地牢。地牢可以视为一个无限长的数轴，其中第 $i$ $(1 \le i \le n)$ 只魔物的攻击力为 $a_i$，位于坐标 $x_i$ 处。魔物沿数轴的正方向按编号依次排列，且坐标互不相同，即 $x_1 < x_2 < \cdots < x_n$。
 
-小 Z 将操控勇者完成 $q$ 次相互独立的挑战，每次挑战开始时，地牢中的所有魔物都将恢复至初始状态。在第 $j$（$1 \le j \le q$）次挑战中，勇者的攻击力为 $b_j$，位于坐标 $y_j$ 处，面朝数轴的正方向，其中 $y_j$ 不与任何魔物的坐标重合。挑战持续 $r_j$ 秒，勇者始终沿当前面向的方向匀速移动，每秒移动 $1$ 个单位长度。每当勇者到达一只尚未被击败的魔物所在的位置时，立即与其战斗，战斗瞬间完成，不消耗时间。战斗规则如下：
+小 Z 将操控勇者完成 $q$ 次相互独立的挑战，每次挑战开始时，地牢中的所有魔物都将恢复至初始状态。在第 $j$ $(1 \le j \le q)$ 次挑战中，勇者的攻击力为 $b_j$，位于坐标 $y_j$ 处，面朝数轴的正方向，其中 $y_j$ 不与任何魔物的坐标重合。挑战持续 $r_j$ 秒，勇者始终沿当前面向的方向匀速移动，每秒移动 $1$ 个单位长度。每当勇者到达一只尚未被击败的魔物所在的位置时，立即与其战斗，战斗瞬间完成，不消耗时间。战斗规则如下：
 
 \begin{itemize}
     \item 若勇者的攻击力\Bunderdot{大于或等于}该魔物的攻击力，则勇者获胜，该魔物从地牢中被移除，勇者的攻击力增加该魔物的攻击力，之后勇者沿原方向继续前进；
@@ -400,14 +402,14 @@
     \item 第一行包含两个正整数 $n,q$，分别表示魔物的数量和小 Z 的挑战次数。
     \item 第二行包含 $n$ 个正整数 $a_1,a_2,\ldots,a_n$，分别表示每只魔物的攻击力。
     \item 第三行包含 $n$ 个整数 $x_1,x_2,\ldots,x_n$，分别表示每只魔物的坐标。
-    \item 第 $j+3$（$1\le j\le q$）行包含三个整数 $b_j,y_j,r_j$，分别表示第 $j$ 次挑战开始时勇者的攻击力和坐标，以及该次挑战的时长。
+    \item 第 $j+3$ $(1\le j\le q)$ 行包含三个整数 $b_j,y_j,r_j$，分别表示第 $j$ 次挑战开始时勇者的攻击力和坐标，以及该次挑战的时长。
 \end{itemize}
 
 \sectionbox{输出格式}{T2-3}
 
 输出到文件 \filename{brave.out} 中。
 
-对于每组测试数据，输出一行 $q$ 个正整数，其中第 $j$（$1\le j\le q$）个整数表示勇者在第 $j$ 次挑战结束时的攻击力。
+对于每组测试数据，输出一行 $q$ 个正整数，其中第 $j$ $(1\le j\le q)$ 个整数表示勇者在第 $j$ 次挑战结束时的攻击力。
 
 \sectionbox{样例1输入}{T2-4}
 \begin{lstlisting}
@@ -440,12 +442,12 @@
 
 \begin{itemize}
     \item 第 $1$ 次挑战开始时，勇者的攻击力为 $1$，位于坐标 $0$ 处：
-        \vspace{0.5em}
+        \vspace{4.95pt}
         \begin{itemize}[label=--]
             \item 在第 $1$ 秒时，勇者到达坐标 $1$ 处，击败第 $1$ 只魔物，攻击力变为 $2$；
             \item 在第 $2$ 秒时，勇者到达坐标 $2$ 处，击败第 $2$ 只魔物，攻击力变为 $3$。
         \end{itemize}
-        \vspace{0.5em}
+        \vspace{4.95pt}
     \item 第 $2$ 次挑战开始时，勇者的攻击力为 $1$，位于坐标 $6$ 处，全程攻击力不变。
 \end{itemize}
 
@@ -453,28 +455,27 @@
 
 \begin{itemize}
     \item 第 $1$ 次挑战开始时，勇者的攻击力为 $6$，位于坐标 $0$ 处：
-        \vspace{0.5em}
+        \vspace{4.95pt}
         \begin{itemize}[label=--]
             \item 在第 $1$ 秒时，勇者到达坐标 $1$ 处，被第 $3$ 只魔物击败，立即转向；
             \item 在第 $4$ 秒时，勇者到达坐标 $-2$ 处，击败第 $2$ 只魔物，攻击力变为 $12$；
             \item 在第 $7$ 秒时，勇者到达坐标 $-5$ 处，击败第 $1$ 只魔物，攻击力变为 $17$。
         \end{itemize}
-        \vspace{0.5em}
+        \vspace{4.95pt}
     \item 第 $2$ 次挑战开始时，勇者的攻击力为 $11$，位于坐标 $8$ 处：
-        \vspace{0.5em}
+        \vspace{4.95pt}
         \begin{itemize}[label=--]
             \item 在第 $1$ 秒时，勇者到达坐标 $9$ 处，击败第 $6$ 只魔物，攻击力变为 $12$。
         \end{itemize}
-        \vspace{0.5em}
+        \vspace{4.95pt}
     \item 第 $3$ 次挑战开始时，勇者的攻击力为 $100$，位于坐标 $2$ 处，全程攻击力不变。
     \item 第 $4$ 次挑战开始时，勇者的攻击力为 $4$，位于坐标 $5$ 处：
-        \vspace{0.5em}
+        \vspace{4.95pt}
         \begin{itemize}[label=--]
             \item 在第 $2$ 秒时，勇者到达坐标 $7$ 处，被第 $5$ 只魔物击败，立即转向；
             \item 在第 $5$ 秒时，勇者到达坐标 $4$ 处，被第 $4$ 只魔物击败，立即转向；
             \item 此后勇者不断在这两只魔物之间往返，挑战结束时的攻击力仍为 $4$。
         \end{itemize}
-        \vspace{0.5em}
 \end{itemize}
 
 \sectionbox{样例2}{T2-7}
@@ -529,12 +530,12 @@
 \begin{itemize}
     \item $0 \le c \le 25$，$1 \le t \le 10^5$；
     \item $1 \le n,q \le 5 \times 10^5$，$N,Q \le 6 \times 10^5$；
-    \item 对于所有 $i$（$1 \le i \le n$），均有 $1 \le a_i \le 10^9$；
+    \item 对于所有 $i$ $(1 \le i \le n)$，均有 $1 \le a_i \le 10^9$；
     \item $-10^9 \le x_1 < x_2 < \cdots < x_n \le 10^9$；
-    \item 对于所有 $j$（$1 \le j \le q$），均有 $1 \le b_j \le 10^9$，$|y_j| \le 10^9$，$1 \le r_j \le 10^{15}$，且 $y_j \notin \{x_1,\ldots,x_n\}$。
+    \item 对于所有 $j$ $(1 \le j \le q)$，均有 $1 \le b_j \le 10^9$，$|y_j| \le 10^9$，$1 \le r_j \le 10^{15}$，且 $y_j \notin \{x_1,\ldots,x_n\}$。
 \end{itemize}
 
-\vspace{0.5em}
+\vspace{3pt}
 \noindent
 \begin{center}
 \renewcommand{\arraystretch}{1}
@@ -551,7 +552,7 @@
     \cline{1-4}
     $4,5$ & 100 & 500 & \multirow{2}{*}{A} \\
     \cline{1-3}
-    $6$ & \multirow{2}{*}{2000} & \multirow{2}{*}{$10^4$} & \\
+    $6$ & \multirow{2}{*}{$2\,000$} & \multirow{2}{*}{$10^4$} & \\
     \cline{1-1}\cline{4-4}
     $7\sim9$ & & & 无 \\
     \cline{1-4}
@@ -569,12 +570,13 @@
     \noalign{\hrule height 2pt}
 \end{tabular}
 \end{center}
+\vspace{3pt}
 
-特殊性质 A：对于所有 $j$（$1 \le j \le q$），均有 $r_j \le 1\,000$。
+特殊性质 A：对于所有 $j$ $(1 \le j \le q)$，均有 $r_j \le 1\,000$。
 
-特殊性质 B：对于所有 $i$（$1 \le i \le n$），均有 $a_i \le 30$。
+特殊性质 B：对于所有 $i$ $(1 \le i \le n)$，均有 $a_i \le 30$。
 
-特殊性质 C：对于所有 $j$（$1 \le j \le q$），均有 $y_j < x_1$。
+特殊性质 C：对于所有 $j$ $(1 \le j \le q)$，均有 $y_j < x_1$。
 
 特殊性质 D：所有挑战的出发坐标均相同，即 $y_1 = y_2 = \cdots = y_q$。
 
@@ -584,11 +586,11 @@
 
 \sectionboxfirst{题目描述}{T3-1}
 
-很久以前，一条街道旁有 $n$ 户人家，编号为 $1$ 到 $n$。某天，一只青鸟来到了这条街道，此后每天都会停在某户人家的窗前。起初，人们的记忆可以由序列 $[a_1,\ldots,a_n]$ 描述，其中 $a_i$ 表示第 $i$（$1\le i\le n$）户人家的记忆中青鸟曾停留的那一户人家的编号；特别地，若 $a_i=0$，则这户人家还没有关于青鸟的记忆。
+很久以前，一条街道旁有 $n$ 户人家，编号为 $1$ 到 $n$。某天，一只青鸟来到了这条街道，此后每天都会停在某户人家的窗前。起初，人们的记忆可以由序列 $[a_1,\ldots,a_n]$ 描述，其中 $a_i$ 表示第 $i$ $(1\le i\le n)$ 户人家的记忆中青鸟曾停留的那一户人家的编号；特别地，若 $a_i=0$，则这户人家还没有关于青鸟的记忆。
 
 之后的日子里，青鸟有时会停在窗前，为街上的人们唱歌。每次歌唱，青鸟会停在某一户人家的窗前，歌声使相近的若干户人家产生了新的记忆，而其他人家的记忆则不会发生改变。具体地，若青鸟停在编号为 $x$ 的人家窗前，编号从 $l$ 到 $r$ 的人家听见了歌声，其中 $1\le l\le x\le r\le n$，则这次歌唱会将 $a_l,\ldots,a_r$ 全部修改为 $x$。
 
-青鸟唱过许多次歌，每次停留的人家与歌声传递的范围都不尽相同，也就是说，青鸟停留的位置与歌声传递的范围均可以为任意满足要求的编号与区间。定义序列 $[b_1,\ldots,b_n]$ 为\Bunderdot{可达序列}，当且仅当可以适当选择每次歌唱的编号和区间，使得经过若干次歌唱后，初始序列 $[a_1,\ldots,a_n]$ 能够变为序列 $[b_1,\ldots,b_n]$。给定正整数 $p$，定义可达序列 $[b_1,\ldots,b_n]$ 的\Bunderdot{回响值}为 $p^S$，其中 $S=\sum_{i=1}^n b_i$。两个可达序列 $[b_1,\ldots,b_n]$ 与 $[b'_1,\ldots,b'_n]$ 不同，当且仅当至少有一户人家的记忆不同，即存在 $i$（$1\le i\le n$），使得 $b_i\ne b'_i$。
+青鸟唱过许多次歌，每次停留的人家与歌声传递的范围都不尽相同，也就是说，青鸟停留的位置与歌声传递的范围均可以为任意满足要求的编号与区间。定义序列 $[b_1,\ldots,b_n]$ 为\Bunderdot{可达序列}，当且仅当可以适当选择每次歌唱的编号和区间，使得经过若干次歌唱后，初始序列 $[a_1,\ldots,a_n]$ 能够变为序列 $[b_1,\ldots,b_n]$。给定正整数 $p$，定义可达序列 $[b_1,\ldots,b_n]$ 的\Bunderdot{回响值}为 $p^S$，其中 $S=\sum_{i=1}^n b_i$。两个可达序列 $[b_1,\ldots,b_n]$ 与 $[b'_1,\ldots,b'_n]$ 不同，当且仅当至少有一户人家的记忆不同，即存在 $i$ $(1\le i\le n)$，使得 $b_i\ne b'_i$。
 
 你需要求出，所有不同的可达序列的回响值之和对 $10^9+7$ 取模后的结果。
 
@@ -695,11 +697,11 @@
 
 \begin{itemize}
     \item $0\le c\le 25$，$1\le t\le 5$；
-    \item $1\le n\le 5000$，$1\le p\le 10^9+6$；
-    \item 对于所有 $i$（$1\le i\le n$），均有 $0\le a_i\le n$。
+    \item $1\le n\le 5\,000$，$1\le p\le 10^9+6$；
+    \item 对于所有 $i$ $(1\le i\le n)$，均有 $0\le a_i\le n$。
 \end{itemize}
 
-\vspace{0.5em}
+\vspace{3pt}
 \noindent
 \begin{center}
 \renewcommand{\arraystretch}{1}
@@ -730,7 +732,7 @@
     \cline{1-1}\cline{3-3}
     $17\sim19$ & & 无 \\
     \cline{1-3}
-    $20,21$ & \multirow{4}{*}{5000} & B \\
+    $20,21$ & \multirow{4}{*}{$5\,000$} & B \\
     \cline{1-1}\cline{3-3}
     22 & & CD \\
     \cline{1-1}\cline{3-3}
@@ -740,12 +742,13 @@
     \noalign{\hrule height 2pt}
 \end{tabular}
 \end{center}
+\vspace{3pt}
 
-特殊性质 A：对于所有 $i$（$1\le i\le n$），均有 $a_i=i$。
+特殊性质 A：对于所有 $i$ $(1\le i\le n)$，均有 $a_i=i$。
 
-特殊性质 B：对于所有 $i$（$1\le i\le n$），均有 $a_i=0$。
+特殊性质 B：对于所有 $i$ $(1\le i\le n)$，均有 $a_i=0$。
 
-特殊性质 C：至多存在 $5$ 个 $i$（$1\le i\le n$）满足 $a_i\ne 0$。
+特殊性质 C：至多存在 $5$ 个 $i$ $(1\le i\le n)$ 满足 $a_i\ne 0$。
 
 特殊性质 D：$p=1$。
 
@@ -755,23 +758,23 @@
 
 \sectionboxfirst{题目描述}{T4-1}
 
-小 L 正在玩一个模拟拆弹游戏。游戏中共有 $n$ 颗炸弹，其中第 $i$（$1\le i\le n$）颗炸弹有两个非负整数参数 $a_i,b_i$，分别表示这颗炸弹的基础威力与威力上限。这 $n$ 颗炸弹由 $n-1$ 条引线连接，其中第 $i$（$1\le i\le n-1$）条引线连接第 $u_i$ 颗和第 $v_i$ 颗炸弹。若将每颗炸弹视作一个点，将每条引线视作连接两个点的边，则这些炸弹和引线构成一棵树。
+小 L 正在玩一个模拟拆弹游戏。游戏中共有 $n$ 颗炸弹，其中第 $i$ $(1\le i\le n)$ 颗炸弹有两个非负整数参数 $a_i,b_i$，分别表示这颗炸弹的基础威力与威力上限。这 $n$ 颗炸弹由 $n-1$ 条引线连接，其中第 $i$ $(1\le i\le n-1)$ 条引线连接第 $u_i$ 颗和第 $v_i$ 颗炸弹。若将每颗炸弹视作一个点，将每条引线视作连接两个点的边，则这些炸弹和引线构成一棵树。
 
 在这个游戏中，小 L 会操作一个拆弹机器人，在炸弹之间沿着引线移动。小 L 需要完成 $q$ 次相互独立的模拟测试。每次模拟测试开始时，所有炸弹都将恢复至初始状态，小 L 可以将机器人放置在任意一颗炸弹处，并将其拆除。炸弹被拆除后，它所在的位置仍然保留，机器人之后仍可以从该处经过。
 
-由于操作次数有限，小 L 每次只能拆除一部分炸弹，然后引爆其余的炸弹。在第 $j$（$1\le j\le q$）次模拟测试中，机器人放置好之后，小 L 可以进行至多 $w_j$ 次移动操作与至多 $r_j$ 次传送操作。
+由于操作次数有限，小 L 每次只能拆除一部分炸弹，然后引爆其余的炸弹。在第 $j$ $(1\le j\le q)$ 次模拟测试中，机器人放置好之后，小 L 可以进行至多 $w_j$ 次移动操作与至多 $r_j$ 次传送操作：
 
 \begin{itemize}
     \item 移动：让机器人沿一条引线移动至另一端的炸弹处，若该炸弹还未拆除，则将其拆除；
     \item 传送：让机器人直接传送至\Bunderdot{任意一处}此前到过的位置。
 \end{itemize}
 
-操作结束后，小 L 需要将剩下的炸弹逐一引爆。被拆除的炸弹都视为已经引爆，其威力为 $0$。在引爆过程中，小 L 每次需要选一颗尚未引爆的炸弹，使得与它有引线相连的炸弹中\Bunderdot{至多有一颗尚未引爆}。已引爆炸弹的粉尘会顺着引线扩散，与它相连的炸弹威力随之增大。具体地，设与第 $i$（$1\le i\le n$）颗炸弹有引线相连且已经引爆的炸弹共有 $k$ 颗，其威力\Bunderdot{从大到小}依次为 $x_1\ge x_2\ge\cdots\ge x_k$，
+操作结束后，小 L 需要将剩下的炸弹逐一引爆。被拆除的炸弹都视为已经引爆，其威力为 $0$。在引爆过程中，小 L 每次需要选一颗尚未引爆的炸弹，使得与它有引线相连的炸弹中\Bunderdot{至多有一颗尚未引爆}。已引爆炸弹的粉尘会顺着引线扩散，与它相连的炸弹威力随之增大。具体地，第 $i$ $(1\le i\le n)$ 颗炸弹引爆时的威力如下：设与它有引线相连且已经引爆的炸弹共有 $k$ 颗，其威力\Bunderdot{从大到小}依次为 $x_1\ge x_2\ge\cdots\ge x_k$，
 
 \begin{itemize}
     \item 若 $k\ge 2$，则其威力为 $\min(a_i+x_1+x_2,b_i)$；
     \item 若 $k=1$，则其威力为 $\min(a_i+x_1,b_i)$；
-    \item 若 $k=0$，则其威力为 $\min(a_i,b_i)$；
+    \item 若 $k=0$，则其威力为 $\min(a_i,b_i)$。
 \end{itemize}
 
 定义本次模拟测试的\Bunderdot{总体威力}为所有炸弹威力的最大值。小 L 想通过选择适当的拆弹和引爆策略，尽可能降低每次模拟测试的总体威力。
@@ -790,16 +793,16 @@
 
 \begin{itemize}
     \item 第一行包含两个正整数 $n,q$，分别表示炸弹的数量和模拟测试的次数。
-    \item 第 $i+1$（$1\le i\le n$）行包含两个非负整数 $a_i,b_i$，分别表示第 $i$ 颗炸弹的基础威力与威力上限。
-    \item 第 $i+n+1$（$1\le i\le n-1$）行包含两个正整数 $u_i,v_i$，表示第 $i$ 条引线连接第 $u_i$ 颗和第 $v_i$ 颗炸弹。
-    \item 第 $j+2n$（$1\le j\le q$）行包含两个非负整数 $w_j,r_j$，表示第 $j$ 次模拟测试中允许的移动次数上限和传送次数上限。
+    \item 第 $i+1$ $(1\le i\le n)$ 行包含两个非负整数 $a_i,b_i$，分别表示第 $i$ 颗炸弹的基础威力与威力上限。
+    \item 第 $i+n+1$ $(1\le i\le n-1)$ 行包含两个正整数 $u_i,v_i$，表示第 $i$ 条引线连接第 $u_i$ 颗和第 $v_i$ 颗炸弹。
+    \item 第 $j+2n$ $(1\le j\le q)$ 行包含两个非负整数 $w_j,r_j$，表示第 $j$ 次模拟测试中允许的移动次数上限和传送次数上限。
 \end{itemize}
 
 \sectionbox{输出格式}{T4-3}
 
 输出到文件 \filename{bomb.out} 中。
 
-对于每组测试数据，输出一行 $q$ 个非负整数，其中第 $j\,(1\le j\le q)$个整数表示第 $j$ 次模拟测试的总体威力的最小可能值。
+对于每组测试数据，输出一行 $q$ 个非负整数，其中第 $j\ (1\le j\le q)$个整数表示第 $j$ 次模拟测试的总体威力的最小可能值。
 
 \sectionbox{样例1输入}{T4-4}
 \begin{lstlisting}
@@ -845,9 +848,9 @@
     \item 沿 $2\to 1$ 移动至第 $1$ 颗炸弹处，并将其拆除；
     \item 沿 $1\to 3$ 移动至第 $3$ 颗炸弹处，并将其拆除；
     \item 传送至第 $1$ 颗炸弹处；
-    \item 沿 $1\to 4$ 移动移动至第 $4$ 颗炸弹处，并将其拆除；
+    \item 沿 $1\to 4$ 移动至第 $4$ 颗炸弹处，并将其拆除；
     \item 传送至第 $1$ 颗炸弹处；
-    \item 沿 $1\to 5$ 移动移动至第 $5$ 颗炸弹处，并将其拆除。
+    \item 沿 $1\to 5$ 移动至第 $5$ 颗炸弹处，并将其拆除。
 \end{itemize}
 
 本次模拟测试的总体威力为 $0$。
@@ -990,12 +993,12 @@
 \begin{itemize}
     \item $0\le c\le 25$，$1\le t\le 10$；
     \item $1\le n\le 2\times 10^5$，$1\le q\le 10^6$，$N\le 4\times 10^5$，$Q\le 10^6$；
-    \item 对于所有 $i$（$1\le i\le n$），均有 $0\le a_i,b_i\le 10^9$；
-    \item 对于所有 $i$（$1\le i\le n-1$），均有 $1\le u_i,v_i\le n$，且所有 $(u_i,v_i)$ 构成一棵树；
-    \item 对于所有 $j$（$1\le j\le q$），均有 $0\le w_j,r_j\le 10^9$。
+    \item 对于所有 $i$ $(1\le i\le n)$，均有 $0\le a_i,b_i\le 10^9$；
+    \item 对于所有 $i$ $(1\le i\le n-1)$，均有 $1\le u_i,v_i\le n$，且所有 $(u_i,v_i)$ 构成一棵树；
+    \item 对于所有 $j$ $(1\le j\le q)$，均有 $0\le w_j,r_j\le 10^9$。
 \end{itemize}
 
-\vspace{0.5em}
+\vspace{3pt}
 \noindent
 \begin{center}
 \renewcommand{\arraystretch}{1}
@@ -1006,9 +1009,9 @@
     \noalign{\hrule height 1.2pt}
     $1,2$ & 12 & 24 & 10 & \multirow{2}{*}{无} \\
     \cline{1-4}
-    $3\sim5$ & 500 & 1000 & 500 & \\
+    $3\sim5$ & 500 & $1\,000$ & 500 & \\
     \cline{1-5}
-    6 & \multirow{3}{*}{2000} & \multirow{3}{*}{4000} & \multirow{2}{*}{2000} & C \\
+    6 & \multirow{3}{*}{$2\,000$} & \multirow{3}{*}{$4\,000$} & \multirow{2}{*}{$2\,000$} & C \\
     \cline{1-1}\cline{5-5}
     $7,8$ & & & & \multirow{2}{*}{无} \\
     \cline{1-1}\cline{4-4}
@@ -1032,11 +1035,12 @@
     \noalign{\hrule height 2pt}  %11
 \end{tabular}
 \end{center}
+\vspace{3pt}
 
-特殊性质 A：对于所有 $i$（$1\le i\le n-1$），均有 $u_i=i$ 且 $v_i=i+1$。
+特殊性质 A：对于所有 $i$ $(1\le i\le n-1)$，均有 $u_i=i$ 且 $v_i=i+1$。
 
-特殊性质 B：对于所有 $i$（$1\le i\le n$），均有 $a_i=b_i$。
+特殊性质 B：对于所有 $i$ $(1\le i\le n)$，均有 $a_i=b_i$。
 
-特殊性质 C：对于所有 $j$（$1\le j\le q$），均有 $r_j=0$。
+特殊性质 C：对于所有 $j$ $(1\le j\le q)$，均有 $r_j=0$。
 
 \end{document}
