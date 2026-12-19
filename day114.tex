@@ -1,7 +1,7 @@
-\documentclass[11pt, a4paper]{article}
+\documentclass[12pt, a4paper]{article}
 
-\usepackage[a4paper, margin=2.5cm, top=2.76cm, bottom=2.2cm]{geometry}
-\usepackage[UTF8,fontset=mac]{ctex}
+\usepackage[a4paper, margin=2.5cm, top=2.78cm, headsep=25.43pt, bottom=2.2cm]{geometry}
+\usepackage[UTF8,fontset=none]{ctex}
 \usepackage{fontspec}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{booktabs}
@@ -10,6 +10,7 @@
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage[unicode, bookmarksnumbered=true]{hyperref}
+\usepackage{lastpage}
 \usepackage{CJKfntef}
 \usepackage{printlen} % 引入打印长度的宏包
 \usepackage{array}
@@ -21,12 +22,6 @@
 \usepackage{bookmark}
 
 % 字体
-\makeatletter
-\renewcommand\normalsize{%
-  \@setfontsize\normalsize{12pt}{14pt}%
-}
-\makeatother
-\normalsize
 \newfontfamily\filenamefont[
     Path = ./fonts/,
     UprightFont = {lmroman10-bolditalic.otf}
@@ -75,13 +70,12 @@
 \fancyhf{}
 \newcommand{\currentproblem}{}% 当前题目的中文名称
 \fancyhead[L]{\fontsize{10pt}{11pt}\selectfont 2026 神秘简单题合集 MESC 2026} % 左上角：考试名称
-\fancyhead[R]{\fontsize{10pt}{11pt}\selectfont 棍木组\ \currentproblem}
+\fancyhead[R]{\fontsize{10pt}{11pt}\selectfont 棍木组\ \currentproblem\hspace*{-5.7bp}}
 \fancyfoot[C]{%
-    \fontsize{10pt}{11pt}\selectfont 第 \thepage\ 页 \hspace{1.3em} 共 \textcolor{blue}{\pdfpagerefbox} 页
+    \fontsize{10pt}{11pt}\selectfont 第 \thepage\ 页 \hspace{1.3em} 共 \textcolor{blue}{\pageref{LastPage}} 页
 } % 页脚：总页数用蓝色显示
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
-\newcommand{\pdfpagerefbox}{18} % 手动设置总页数
 
 % 首页专用页眉页脚样式
 \fancypagestyle{firstpage}{
@@ -95,22 +89,21 @@
     \clearpage
     \pdfbookmark[0]{#1（#2）}{#2}%
     \renewcommand{\currentproblem}{#1（#2）}%
-    \section*{{\SimHeiFont #1}{\LMRomanSeventeen （#2）}}%
+    \begin{center}\hspace*{33.6pt}{\fontsize{18bp}{20bp}\selectfont\bfseries{\SimHeiFont #1}{\LMRomanSeventeen （#2）}}\end{center}%
 }
 % 题目内部标题作为二级 subsection
-\newcommand{\sectionbox}[2]{
-    \vspace{1.7em}%
+\newcommand{\sectionbox}[2]{%
+    \vspace{19.75pt}%
     \pdfbookmark[1]{#1}{#2}%
-    \noindent\hspace*{1em}%
-    {\bfseries\fontsize{13bp}{16bp}\selectfont【#1】}\par
-    \vspace{0.7em}%
+    \noindent{\SimHeiFont\fontsize{13bp}{16bp}\selectfont\rule{0pt}{15.4bp}\hspace*{1em}【#1】}\par
+    \vspace{7.7pt}%
 }
 % 第一个题目内部标题
 \newcommand{\sectionboxfirst}[2]{%
+    \vspace{3.2pt}%
     \pdfbookmark[1]{#1}{#2}%
-    \noindent\hspace*{1em}%
-    {\bfseries\fontsize{13pt}{16pt}\selectfont【#1】}\par
-    \vspace{0.6em}%
+    \noindent{\SimHeiFont\fontsize{13pt}{16pt}\selectfont\hspace*{1em}【#1】}\par
+    \vspace{7.8pt}%
 }
 
 % 配置代码块样式 (Consolas字体, 行号, 语法高亮)
@@ -147,6 +140,10 @@
     partopsep=0pt
 }
 
+\setlist[itemize,1]{leftmargin=3em}
+\setlist[enumerate,1]{leftmargin=3em}
+\lstset{belowskip=5.3pt}
+
 \xeCJKsetup{
   underdot/boxdepth = 0pt
 }
@@ -156,55 +153,57 @@
 \begin{document}
 
 % ------------------ Page 1: 首页须知 ------------------
+\newgeometry{a4paper, margin=2.5cm, top=2.52cm, bottom=2.2cm}
 \thispagestyle{firstpage}
+\setlength{\tabcolsep}{5pt}
 
 \begin{center}
-    {\fontsize{22bp}{24bp}\selectfont \heitiBold{2026 神秘简单题合集}}\\[1.5em]
-    {\fontsize{22bp}{24bp}\selectfont MESC 2026}\\[1.2em]% MESC=Mysterious Easy Simple Contest.
+    {\fontsize{22bp}{24bp}\selectfont \heitiBold{2026 神秘简单题合集}}\\[18.5pt]
+    {\fontsize{22bp}{24bp}\selectfont MESC 2026}\\[13.9pt]
     {\fontsize{22bp}{24bp}\kaiti 棍木组}\\[1em]
-    {\fontsize{15bp}{24bp}\selectfont \textbf{时间: }2026\textbf{年}11\textbf{月}45\textbf{日} 11:45 $\sim$ 19:19}
+    {\fontsize{15bp}{24bp}\selectfont \textbf{时间: }2026\hspace{4.5pt}\textbf{年}11\hspace{4.5pt}\textbf{月}45\hspace{4.5pt}\textbf{日} 11:45 $\sim$ 19:19}
 \end{center}
 
 \noindent
-\begin{tabular}{|p{3cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|}
+\begin{tabular}{|p{3.2cm}|p{2.74cm}|p{2.74cm}|p{2.74cm}|p{2.74cm}|}
     \hline
     题目名称 & 你好，世界 & 魔物 & 炸弹鸟 & 能量 \\ \hline
     题目类型 & 传统型 & 传统型 & 传统型 & 传统型 \\ \hline
-    目录 & \fontsize{11pt}{13pt}\texttt{hello} & \fontsize{11pt}{13pt}\texttt{monster} & \fontsize{11pt}{13pt}\texttt{bird} & \fontsize{11pt}{13pt}\texttt{energy} \\ \hline
-    可执行文件名 & \fontsize{11pt}{13pt}\texttt{hello} & \fontsize{11pt}{13pt}\texttt{monster} & \fontsize{11pt}{13pt}\texttt{bird} & \fontsize{11pt}{13pt}\texttt{energy} \\ \hline
-    输入文件名 & \fontsize{11pt}{13pt}\texttt{hello.in} & \fontsize{11pt}{13pt}\texttt{monster.in} & \fontsize{11pt}{13pt}\texttt{bird.in} & \fontsize{11pt}{13pt}\texttt{energy.in} \\ \hline
-    输出文件名 & \fontsize{11pt}{13pt}\texttt{hello.out} & \fontsize{11pt}{13pt}\texttt{monster.out} & \fontsize{11pt}{13pt}\texttt{bird.out} & \fontsize{11pt}{13pt}\texttt{energy.out} \\ \hline
+    目录 & \small\texttt{hello} & \small\texttt{monster} & \small\texttt{bird} & \small\texttt{energy} \\ \hline
+    可执行文件名 & \small\texttt{hello} & \small\texttt{monster} & \small\texttt{bird} & \small\texttt{energy} \\ \hline
+    输入文件名 & \small\texttt{hello.in} & \small\texttt{monster.in} & \small\texttt{bird.in} & \small\texttt{energy.in} \\ \hline
+    输出文件名 & \small\texttt{hello.out} & \small\texttt{monster.out} & \small\texttt{bird.out} & \small\texttt{energy.out} \\ \hline
     每个测试点时限 & 1.0秒 & 1.0秒 & 5.0秒 & 4.0秒 \\ \hline
     内存限制 & 1024 MiB & 1024 MiB & 1024 MiB & 2048 MiB \\ \hline
     测试点数目 & 20 & 25 & 25 & 25 \\ \hline
     测试点是否等分 & 是 & 是 & 是 & 是 \\ \hline
 \end{tabular}
 
-\vspace{1em}
+\vspace{13pt}
 
 提交源程序文件名
 
-\vspace{0.5em}
+\vspace{10pt}
 
 \noindent
-\begin{tabular}{|p{3cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|p{2.7cm}|}
+\begin{tabular}{|p{3.2cm}|p{2.74cm}|p{2.74cm}|p{2.74cm}|p{2.74cm}|}
     \hline
-    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{hello.cpp} & \fontsize{11pt}{13pt}\texttt{monster.cpp} & \fontsize{11pt}{13pt}\texttt{bird.cpp} & \fontsize{11pt}{13pt}\texttt{energy.cpp} \\ \hline
+    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \small\texttt{hello.cpp} & \small\texttt{monster.cpp} & \small\texttt{bird.cpp} & \small\texttt{energy.cpp} \\ \hline
 \end{tabular}
 
-\vspace{0.5em}
+\vspace{10pt}
 
 编译选项
 
-\vspace{0.5em}
+\vspace{10pt}
 
 \noindent
-\begin{tabular}{|p{3.0cm}|>{\centering\arraybackslash}p{12.1cm}|}
+\begin{tabular}{|p{3.2cm}|>{\centering\arraybackslash}p{11.89cm}|}
     \hline
-    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \fontsize{11pt}{13pt}\texttt{-O2 -std=c++14 -static} \\ \hline
+    对于 \fontsize{12pt}{14pt}\texttt{C++} 语言 & \small\texttt{-O2 -std=c++14 -static} \\ \hline
 \end{tabular}
 
-\vspace{0.8em}
+\vspace{10.1pt}
 
 \Bunderdot{注意事项（请仔细阅读）}
 \begin{enumerate}[label=\arabic*.]
@@ -220,6 +219,9 @@
     \item 全国统一评测时采用的机器配置为：棍木 CPU @ 3.70 GHz（关闭睿频与能效核），内存 棍木 GB。上述时限以此配置为准。
     \item 评测在当前最新公布的\ 棍木 Linux 下进行，各语言的编译器版本以此为准。
 \end{enumerate}
+
+\restoregeometry
+\setlength{\tabcolsep}{6pt}
 
 % ------------------ Page 2: 你好，世界（hello） ------------------
 
@@ -309,27 +311,73 @@
 999000
 \end{lstlisting}
 
-\sectionbox{样例3}{T1-9}
-见题目目录下的 \filename{hello/hello3.in} 与 \filename{hello/hello3.ans}。
+\sectionbox{样例3输入}{T1-9}
+\begin{lstlisting}
+0 4
+1 1
+1000 1
+4 13
+999 1000
+\end{lstlisting}
 
-该样例满足测试点 $10\sim 12$ 的约束条件。
+\sectionbox{样例3输出}{T1-10}
+\begin{lstlisting}
+2
+2
+2147534622
+999999999000000000
+\end{lstlisting}
 
-\sectionbox{样例4}{T1-10}
-见题目目录下的 \filename{hello/hello4.in} 与 \filename{hello/hello4.ans}。
+\sectionbox{样例4输入}{T1-11}
+\begin{lstlisting}
+0 4
+1000000000 1000000000
+999990000 1000000000
+9999 19999
+1000000000 999990000
+\end{lstlisting}
 
-该样例满足测试点 $13\sim 15$ 的约束条件。
+\sectionbox{样例4输出}{T1-12}
+\begin{lstlisting}
+1000000000
+99999000000000
+20000
+99999000000000
+\end{lstlisting}
 
-\sectionbox{样例5}{T1-11}
-见题目目录下的 \filename{hello/hello5.in} 与 \filename{hello/hello5.ans}。
+\sectionbox{样例5输入}{T1-13}
+\begin{lstlisting}
+0 4
+3 8
+8 3
+4 11
+63 1000000000
+\end{lstlisting}
 
-该样例满足测试点 $16\sim 18$ 的约束条件。
+\sectionbox{样例5输出}{T1-14}
+\begin{lstlisting}
+10
+10
+14
+1999999874
+\end{lstlisting}
 
-\sectionbox{样例6}{T1-12}
-见题目目录下的 \filename{hello/hello6.in} 与 \filename{hello/hello6.ans}。
+\sectionbox{样例6输入}{T1-15}
+\begin{lstlisting}
+0 3
+1000000000 1
+398999 1198999
+900000001 999999991
+\end{lstlisting}
 
-该样例满足测试点 $19,20$ 的约束条件。
+\sectionbox{样例6输出}{T1-16}
+\begin{lstlisting}
+1000000000
+1200000
+10999998900
+\end{lstlisting}
 
-\sectionbox{数据范围}{T1-13}
+\sectionbox{数据范围}{T1-17}
 
 对于所有测试数据，均有：
 \begin{itemize}
@@ -476,51 +524,6 @@
         \vspace{0.5em}
 \end{itemize}
 
-\sectionbox{样例2}{T2-7}
-见题目目录下的 \filename{monster/monster2.in} 与 \filename{monster/monster2.ans}。
-
-该样例满足测试点 $2$ 的约束条件。
-
-\sectionbox{样例3}{T2-8}
-见题目目录下的 \filename{monster/monster3.in} 与 \filename{monster/monster3.ans}。
-
-该样例满足测试点 $3$ 的约束条件。
-
-\sectionbox{样例4}{T2-9}
-见题目目录下的 \filename{monster/monster4.in} 与 \filename{monster/monster4.ans}。
-
-该样例满足测试点 $4,5$ 的约束条件。
-
-\sectionbox{样例5}{T2-10}
-见题目目录下的 \filename{monster/monster5.in} 与 \filename{monster/monster5.ans}。
-
-该样例满足测试点 $7\sim9$ 的约束条件。
-
-\sectionbox{样例6}{T2-11}
-见题目目录下的 \filename{monster/monster6.in} 与 \filename{monster/monster6.ans}。
-
-该样例满足测试点 $10\sim12$ 的约束条件。
-
-\sectionbox{样例7}{T2-12}
-见题目目录下的 \filename{monster/monster7.in} 与 \filename{monster/monster7.ans}。
-
-该样例满足测试点 $15\sim17$ 的约束条件。
-
-\sectionbox{样例8}{T2-13}
-见题目目录下的 \filename{monster/monster8.in} 与 \filename{monster/monster8.ans}。
-
-该样例满足测试点 $18,19$ 的约束条件。
-
-\sectionbox{样例9}{T2-14}
-见题目目录下的 \filename{monster/monster9.in} 与 \filename{monster/monster9.ans}。
-
-该样例满足测试点 $20\sim22$ 的约束条件。
-
-\sectionbox{样例10}{T2-15}
-见题目目录下的 \filename{monster/monster10.in} 与 \filename{monster/monster10.ans}。
-
-该样例满足测试点 $23\sim25$ 的约束条件。
-
 \sectionbox{数据范围}{T2-16}
 
 设 $N,Q$ 分别为单个测试点内所有测试数据的 $n,q$ 的和。对于所有测试数据，均有：
@@ -614,8 +617,6 @@
 
 \sectionbox{样例1输入}{T3-4}
 
-\newpage % 调整好格式后删除
-
 \begin{lstlisting}
 0 3
 1 2
@@ -643,50 +644,101 @@
 
 对于第 $3$ 组测试数据，共有 $19$ 个不同的可达序列，分别为 $[1,1,0]$、$[1,1,1]$、$[1,1,2]$、$[1,1,3]$、$[1,2,0]$、$[1,2,1]$、$[1,2,2]$、$[1,2,3]$、$[1,3,3]$、$[2,1,0]$、$[2,1,3]$、$[2,2,0]$、$[2,2,1]$、$[2,2,2]$、$[2,2,3]$、$[2,3,3]$、$[3,2,2]$、$[3,2,3]$ 和 $[3,3,3]$，回响值之和为 $19$。
 
-\sectionbox{样例2}{T3-7}
-见题目目录下的 \filename{bird/bird2.in} 与 \filename{bird/bird2.ans}。
+\sectionbox{样例2输入}{T3-7}
+\begin{lstlisting}
+0 5
+3 1
+3 2 1
+2 2
+1 2
+6 401096365
+2 2 2 2 2 4
+4 475542779
+1 4 3 4
+5 352823023
+2 1 1 4 3
+\end{lstlisting}
 
-该样例满足测试点 $2$ 的约束条件。
+\sectionbox{样例2输出}{T3-8}
+\begin{lstlisting}
+15
+28
+29571247
+801684720
+130589849
+\end{lstlisting}
 
-\sectionbox{样例3}{T3-8}
-见题目目录下的 \filename{bird/bird3.in} 与 \filename{bird/bird3.ans}。
+\sectionbox{样例3输入}{T3-9}
+\begin{lstlisting}
+0 5
+16 898705158
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+16 334165988
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+16 720028733
+4 6 0 5 9 4 7 5 9 10 15 15 12 11 11 16
+16 290137386
+5 4 4 3 0 1 15 3 15 12 8 1 12 9 1 14
+16 768619920
+8 1 12 9 4 5 13 9 10 16 3 11 6 14 15 7
+\end{lstlisting}
 
-该样例满足测试点 $6\sim9$ 的约束条件。
+\sectionbox{样例3输出}{T3-10}
+\begin{lstlisting}
+444450297
+211005145
+663412251
+56720007
+200613516
+\end{lstlisting}
 
-\sectionbox{样例4}{T3-9}
-见题目目录下的 \filename{bird/bird4.in} 与 \filename{bird/bird4.ans}。
+\sectionbox{样例4输入}{T3-11}
+\begin{lstlisting}
+0 5
+80 1
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+80 1
+22 15 42 60 43 41 42 37 46 39 66 35 6 8 80 69 72 30 25 78 50 39 57 5 3 48 21 13 27 73 12 45 27 2 49 63 12 65 32 73 20 13 57 78 54 54 18 3 73 77 19 6 9 65 21 8 59 56 26 28 4 69 48 53 39 44 13 39 37 4 0 23 75 47 18 50 74 60 7 27
+80 1
+6 5 1 3 12 12 11 2 2 10 3 6 12 8 21 13 18 20 13 22 20 28 15 24 19 29 32 29 36 38 24 31 39 41 29 41 40 34 46 45 37 39 46 39 40 38 45 40 45 53 50 53 60 52 50 58 52 61 54 58 68 64 66 64 68 71 65 61 63 67 77 77 72 73 72 73 78 74 73 72
+80 1
+61 13 0 0 0 0 0 0 0 0 0 14 0 0 20 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 59 25 55 78 48 41 23 78 9 25 24 69 11 78 72 37 63 18 57 15 33 19 51 45 66 35 63 25 39 38 61 36 9 7 47 16 3 35 76 70 7 44 46 2 41 55 68
+80 1
+24 11 20 39 43 35 45 67 72 53 44 27 63 42 19 48 31 4 79 39 71 29 60 39 65 3 5 8 10 16 64 57 66 33 18 47 50 30 75 34 80 17 69 55 59 56 15 21 14 54 26 43 74 28 76 70 37 9 68 2 77 20 32 41 32 53 38 62 48 40 49 79 1 12 36 78 52 13 46 7
+\end{lstlisting}
 
-该样例满足测试点 $11$ 的约束条件。
+\sectionbox{样例4输出}{T3-12}
+\begin{lstlisting}
+444450297
+211005145
+663412251
+56720007
+200613516
+\end{lstlisting}
 
-\sectionbox{样例5}{T3-10}
-见题目目录下的 \filename{bird/bird5.in} 与 \filename{bird/bird5.ans}。
+\sectionbox{样例5输入}{T3-13}
+\begin{lstlisting}
+0 5
+500 449883906
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+500 787604474
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+500 899226609
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+500 409569817
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+500 412537350
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+\end{lstlisting}
 
-该样例满足测试点 $12,13$ 的约束条件。
-
-\sectionbox{样例6}{T3-11}
-见题目目录下的 \filename{bird/bird6.in} 与 \filename{bird/bird6.ans}。
-
-该样例满足测试点 $14$ 的约束条件。
-
-\sectionbox{样例7}{T3-12}
-见题目目录下的 \filename{bird/bird7.in} 与 \filename{bird/bird7.ans}。
-
-该样例满足测试点 $17\sim19$ 的约束条件。
-
-\sectionbox{样例8}{T3-13}
-见题目目录下的 \filename{bird/bird8.in} 与 \filename{bird/bird8.ans}。
-
-该样例满足测试点 $20,21$ 的约束条件。
-
-\sectionbox{样例9}{T3-14}
-见题目目录下的 \filename{bird/bird9.in} 与 \filename{bird/bird9.ans}。
-
-该样例满足测试点 $22$ 的约束条件。
-
-\sectionbox{样例10}{T3-15}
-见题目目录下的 \filename{bird/bird10.in} 与 \filename{bird/bird10.ans}。
-
-该样例满足测试点 $24,25$ 的约束条件。
+\sectionbox{样例5输出}{T3-14}
+\begin{lstlisting}
+497489101
+638581110
+792530398
+249937427
+876254438
+\end{lstlisting}
 
 \sectionbox{数据范围}{T3-16}
 
@@ -873,11 +925,12 @@
 \end{lstlisting}
 
 \sectionbox{样例2输出}{T4-8}
+
+\clearpage % 排版
+
 \begin{lstlisting}
 6 0
 \end{lstlisting}
-
-\newpage % 排版
 
 \sectionbox{样例2解释}{T4-9}
 
@@ -913,74 +966,63 @@
 
 本次模拟测试的总体能量值为 $0$。
 
-\sectionbox{样例3}{T4-10}
-见题目目录下的 \filename{energy/energy3.in} 与 \filename{energy/energy3.ans}。
+\sectionbox{样例3输入}{T4-10}
+\begin{lstlisting}
+0 10 2
+12 7
+666666666 930555555
+1000000000 1000000000
+777777777 708333333
+750000000 902777777
+722222222 861111111
+680555555 722222222
+763888888 972222222
+694444444 777777777
+666666666 791666666
+694444444 680555555
+777777777 986111111
+708333333 694444444
+8 7
+10 8
+2 9
+12 6
+1 4
+7 5
+3 5
+9 10
+6 3
+5 4
+11 1
+0 0
+3 1
+7 2
+11 3
+14 4
+18 5
+22 12
+6 3
+1000000000 1000000000
+722222222 819444444
+763888888 791666666
+958333333 708333333
+708333333 986111111
+708333333 750000000
+3 2
+2 6
+5 3
+3 4
+2 1
+0 0
+5 1
+10 6
+\end{lstlisting}
 
-该样例满足测试点 $1,2$ 的约束条件。
+\sectionbox{样例3输出}{T4-11}
 
-\sectionbox{样例4}{T4-11}
-见题目目录下的 \filename{energy/energy4.in} 与 \filename{energy/energy4.ans}。
-
-该样例满足测试点 $3\sim5$ 的约束条件。
-
-\sectionbox{样例5}{T4-12}
-见题目目录下的 \filename{energy/energy5.in} 与 \filename{energy/energy5.ans}。
-
-该样例满足测试点 $6$ 的约束条件。
-
-\newpage % 排版
-
-\sectionbox{样例6}{T4-13}
-见题目目录下的 \filename{energy/energy6.in} 与 \filename{energy/energy6.ans}。
-
-该样例满足测试点 $7,8$ 的约束条件。
-
-\sectionbox{样例7}{T4-14}
-见题目目录下的 \filename{energy/energy7.in} 与 \filename{energy/energy7.ans}。
-
-该样例满足测试点 $9,10$ 的约束条件。
-
-\sectionbox{样例8}{T4-15}
-见题目目录下的 \filename{energy/energy8.in} 与 \filename{energy/energy8.ans}。
-
-该样例满足测试点 $11,12$ 的约束条件。
-
-\sectionbox{样例9}{T4-16}
-见题目目录下的 \filename{energy/energy9.in} 与 \filename{energy/energy9.ans}。
-
-该样例满足测试点 $13,14$ 的约束条件。
-
-\sectionbox{样例10}{T4-17}
-见题目目录下的 \filename{energy/energy10.in} 与 \filename{energy/energy10.ans}。
-
-该样例满足测试点 $15,16$ 的约束条件。
-
-\sectionbox{样例11}{T4-18}
-见题目目录下的 \filename{energy/energy11.in} 与 \filename{energy/energy11.ans}。
-
-该样例满足测试点 $17,18$ 的约束条件。
-
-\sectionbox{样例12}{T4-19}
-见题目目录下的 \filename{energy/energy12.in} 与 \filename{energy/energy12.ans}。
-
-该样例满足测试点 $19\sim21$ 的约束条件。
-
-\sectionbox{样例13}{T4-20}
-见题目目录下的 \filename{energy/energy13.in} 与 \filename{energy/energy13.ans}。
-
-该样例满足测试点 $22$ 的约束条件。
-
-\newpage % 排版
-
-\sectionbox{样例14}{T4-21}
-见题目目录下的 \filename{energy/energy14.in} 与 \filename{energy/energy14.ans}。
-
-该样例满足测试点 $23$ 的约束条件。
-
-\sectionbox{样例15}{T4-22}
-见题目目录下的 \filename{energy/energy15.in} 与 \filename{energy/energy15.ans}。
-
-该样例满足测试点 $24,25$ 的约束条件。
+\begin{lstlisting}
+972222222 930555555 777777777 0 0 0 0
+819444444 708333333 0
+\end{lstlisting}
 
 \sectionbox{数据范围}{T4-23}
 
