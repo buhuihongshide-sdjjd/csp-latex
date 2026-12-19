@@ -19,6 +19,7 @@
 \usepackage{float}        % 动态格式
 \usepackage{multirow}
 \usepackage{bookmark}
+\usepackage{lastpage}
 
 % 字体
 \newfontfamily\filenamefont[
@@ -72,11 +73,10 @@
 % \fancyhead[R]{\small 入门组\ \currentproblem} % 右上角：组别 + 当前题目名称 (for CSP)
 \fancyhead[R]{\fontsize{10pt}{11pt}\selectfont \currentproblem\hspace*{-5.7bp}}
 \fancyfoot[C]{%
-    \fontsize{10pt}{11pt}\selectfont 第 \thepage\ 页 \hspace{1.3em} 共 \textcolor{blue}{\pdfpagerefbox} 页%
+    \fontsize{10pt}{11pt}\selectfont 第 \thepage\ 页 \hspace{1.3em} 共 \textcolor{blue}{\pageref{LastPage}} 页%
 } % 页脚：总页数用蓝色显示
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
-\newcommand{\pdfpagerefbox}{18} % 手动设置总页数
 
 % 首页专用页眉页脚样式
 \fancypagestyle{firstpage}{
